@@ -20,6 +20,10 @@
 
     <style name="MojoLauncher.AppTheme" parent="MojoLauncher"/>
 
+    <style name="MojoLauncher.Splash" parent="MojoLauncher.AppTheme">
+        <item name="android:windowBackground">@drawable/mobile_client_splash</item>
+    </style>
+
     <style name="MojoLauncher.SeekBar" parent="Widget.AppCompat.SeekBar">
         <item name="android:progressDrawable">@drawable/minepb_progress</item>
         <item name="android:thumb">@drawable/mineknob_on_unfiltered</item>

@@ -104,6 +104,22 @@ jobs:
           name: app-debug-noruntime
           path: out/app-debug-noruntime.apk
 
+      - name: Publish Mobile Client preview APKs
+        if: github.ref == 'refs/heads/mobile-client-branding'
+        uses: softprops/action-gh-release@v3
+        with:
+          name: Mobile Client Preview
+          tag_name: mobile-client-preview
+          prerelease: true
+          overwrite_files: true
+          body: |
+            APKs de prévia do Mobile Client.
+            Commit: ${{ github.sha }}
+            Build de teste; compatibilidade com cada aparelho ainda precisa ser verificada.
+          files: |
+            out/app-debug-full.apk
+            out/app-debug-noruntime.apk
+
       - name: Release Nightly APK
         if: github.repository_owner == 'MojoLauncher' && github.ref_name == 'v3_openjdk'
         uses: softprops/action-gh-release@v3

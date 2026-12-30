@@ -1,5 +1,6 @@
 package com.mobileclient.desktop;
 
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.prefs.Preferences;
@@ -7,14 +8,18 @@ import java.util.prefs.Preferences;
 /** Stores editable desktop key bindings without depending on Android APIs. */
 public final class KeyBindings {
     private static final String NODE = "com/mobileclient/desktop/controls";
-    private static final Map<String, Integer> DEFAULTS = Map.of(
-            "Forward", 87,
-            "Back", 83,
-            "Left", 65,
-            "Right", 68,
-            "Jump", 32,
-            "Inventory", 69
-    );
+    private static final Map<String, Integer> DEFAULTS;
+
+    static {
+        Map<String, Integer> defaults = new LinkedHashMap<>();
+        defaults.put("Forward", 87);
+        defaults.put("Back", 83);
+        defaults.put("Left", 65);
+        defaults.put("Right", 68);
+        defaults.put("Jump", 32);
+        defaults.put("Inventory", 69);
+        DEFAULTS = Collections.unmodifiableMap(defaults);
+    }
 
     private final Preferences preferences = Preferences.userRoot().node(NODE);
 

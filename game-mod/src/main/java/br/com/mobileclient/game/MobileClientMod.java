@@ -32,6 +32,8 @@ public final class MobileClientMod implements ClientModInitializer {
     static boolean showPing = true;
     static String hudPosition = "top_left";
     static float hudScale = 1.0f;
+    static float hudX = 0.02f;
+    static float hudY = 0.02f;
     private static boolean previousLeftDown;
     private static KeyBinding openMenuKey;
     private static final Path CONFIG = FabricLoader.getInstance()
@@ -71,6 +73,8 @@ public final class MobileClientMod implements ClientModInitializer {
                 showPing = Boolean.parseBoolean(properties.getProperty("ping", "true"));
                 String position = properties.getProperty("position", "top_left");
                 hudPosition = isValidPosition(position) ? position : "top_left";
+                hudX = clampHudCoordinate(parseFloat(properties.getProperty("hud_x", "0.02")));
+                hudY = clampHudCoordinate(parseFloat(properties.getProperty("hud_y", "0.02")));
                 try {
                     hudScale = clampHudScale(Float.parseFloat(properties.getProperty("scale", "1.0")));
                 } catch (NumberFormatException ignored) {
@@ -92,6 +96,8 @@ public final class MobileClientMod implements ClientModInitializer {
         properties.setProperty("ping", Boolean.toString(showPing));
         properties.setProperty("position", hudPosition);
         properties.setProperty("scale", Float.toString(hudScale));
+        properties.setProperty("hud_x", Float.toString(hudX));
+        properties.setProperty("hud_y", Float.toString(hudY));
         Path temporary = CONFIG.resolveSibling(CONFIG.getFileName() + ".tmp");
         try {
             Files.createDirectories(CONFIG.getParent());
@@ -124,6 +130,8 @@ public final class MobileClientMod implements ClientModInitializer {
         showPing = true;
         hudPosition = "top_left";
         hudScale = 1.0f;
+        hudX = 0.02f;
+        hudY = 0.02f;
         saveConfig();
     }
 
@@ -145,6 +153,10 @@ public final class MobileClientMod implements ClientModInitializer {
     static Text hudScaleText() {
         return Text.translatable("screen.mobileclient.hud.scale.value",
                 String.format(java.util.Locale.ROOT, "%.0f%%", hudScale * 100.0f));
+    }
+
+    private static float clampHudCoordinate(float value) {
+        return Math.max(0.0f, Math.min(0.98f, value));
     }
 
     private static float clampHudScale(float value) {
@@ -218,10 +230,10 @@ public final class MobileClientMod implements ClientModInitializer {
         boolean bottom = hudPosition.startsWith("bottom");
         int logicalWidth = (int) (client.getWindow().getScaledWidth() / hudScale);
         int logicalHeight = (int) (client.getWindow().getScaledHeight() / hudScale);
-        int x = right ? logicalWidth - margin - maxWidth : margin;
-        int y = bottom
-                ? logicalHeight - margin - lines.size() * lineHeight
-                : margin;
+        int x = Math.max(0, Math.min(logicalWidth - maxWidth,
+                Math.round(hudX * logicalWidth)));
+        int y = Math.max(0, Math.min(logicalHeight - lines.size() * lineHeight,
+                Math.round(hudY * logicalHeight)));
         context.getMatrices().push();
         context.getMatrices().scale(hudScale, hudScale, 1.0f);
         for (int i = 0; i < lines.size(); i++) {

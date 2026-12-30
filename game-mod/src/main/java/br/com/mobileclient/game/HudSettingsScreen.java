@@ -16,9 +16,9 @@ public final class HudSettingsScreen extends Screen {
     @Override
     protected void init() {
         int buttonWidth = Math.min(230, Math.max(100, width - 16));
-        int buttonHeight = Math.max(14, Math.min(20, (height - 54) / 7));
-        int gap = Math.max(1, Math.min(7, (height - 50 - buttonHeight * 7) / 6));
-        int contentHeight = buttonHeight * 7 + gap * 6;
+        int buttonHeight = Math.max(14, Math.min(20, (height - 58) / 8));
+        int gap = Math.max(1, Math.min(7, (height - 54 - buttonHeight * 8) / 7));
+        int contentHeight = buttonHeight * 8 + gap * 7;
         int x = (width - buttonWidth) / 2;
         int y = Math.max(28, (height - contentHeight) / 2);
 
@@ -35,8 +35,13 @@ public final class HudSettingsScreen extends Screen {
         addToggle(x, y + (buttonHeight + gap) * 5, buttonWidth, buttonHeight, "screen.mobileclient.hud.ping",
                 () -> MobileClientMod.showPing, value -> MobileClientMod.showPing = value);
 
+        addDrawableChild(ButtonWidget.builder(MobileClientMod.hudPositionText(), button -> {
+            MobileClientMod.cycleHudPosition();
+            button.setMessage(MobileClientMod.hudPositionText());
+        }).dimensions(x, y + (buttonHeight + gap) * 6, buttonWidth, buttonHeight).build());
+
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.done"), button -> close())
-                .dimensions(x, y + (buttonHeight + gap) * 6, buttonWidth, buttonHeight).build());
+                .dimensions(x, y + (buttonHeight + gap) * 7, buttonWidth, buttonHeight).build());
     }
 
     private void addToggle(int x, int y, int width, int height, String translationKey,

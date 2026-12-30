@@ -39,7 +39,8 @@
 
         android:layout_marginTop="@dimen/_60sdp"
         android:imeOptions="flagNoExtractUi"
-        android:inputType="text"
+        android:inputType="text|textNoSuggestions"
+        android:importantForAutofill="no"
         android:maxLength="16"
         android:singleLine="true"
         android:textSize="@dimen/_16ssp"

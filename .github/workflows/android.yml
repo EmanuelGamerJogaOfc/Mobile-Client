@@ -89,6 +89,25 @@ jobs:
         run: |
           gradle :app_mojo:assembleFullPubRelease
           mv app_mojo/build/outputs/apk/full/pubRelease/app_mojo-full-pubRelease.apk out/MojoLauncher-release.apk
+      - name: Build signed Mobile Client release
+        if: github.ref == 'refs/heads/mobile-client-branding'
+        env:
+          MC_ANDROID_KEYSTORE_BASE64: ${{ secrets.MC_ANDROID_KEYSTORE_BASE64 }}
+          MC_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.MC_ANDROID_KEYSTORE_PASSWORD }}
+          MC_ANDROID_KEY_ALIAS: ${{ secrets.MC_ANDROID_KEY_ALIAS }}
+          MC_ANDROID_KEY_PASSWORD: ${{ secrets.MC_ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$MC_ANDROID_KEYSTORE_BASE64" ] || [ -z "$MC_ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$MC_ANDROID_KEY_ALIAS" ] || [ -z "$MC_ANDROID_KEY_PASSWORD" ]; then
+            echo "Protected release signing secrets are not configured; skipping signed release."
+            exit 0
+          fi
+          echo "$MC_ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/mobile-client-release.jks"
+          export MC_ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/mobile-client-release.jks"
+          gradle :app_mojo:assembleFullRelease
+          mkdir -p out
+          cp app_mojo/build/outputs/apk/full/release/app_mojo-full-release.apk out/Mobile-Client-Android.apk
+          sha256sum out/Mobile-Client-Android.apk > out/Mobile-Client-Android.sha256
+
       - name: Generate APK checksums
         run: |
           md5sum out/app-debug-full.apk > out/app-debug-full.md5
@@ -104,6 +123,16 @@ jobs:
             out/app-debug-full.apk
             out/app-debug-full.md5
             out/app-debug-full.sha256
+          retention-days: 14
+
+      - name: Upload signed Mobile Client release
+        if: hashFiles('out/Mobile-Client-Android.apk') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mobile-Client-Android-release
+          path: |
+            out/Mobile-Client-Android.apk
+            out/Mobile-Client-Android.sha256
           retention-days: 14
 
       - name: Upload Debug APK (No runtime)

@@ -2,6 +2,7 @@ package git.artdeell.mojo.fragments;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.view.inputmethod.EditorInfo;
 import android.view.View;
 import android.widget.EditText;
 
@@ -42,6 +43,13 @@ public class LocalLoginFragment extends Fragment {
                     mUsernameEditText.getText().toString(), "" });
 
             Tools.swapFragment(requireActivity(), MainMenuFragment.class, MainMenuFragment.TAG, null);
+        });
+        mUsernameEditText.setOnEditorActionListener((textView, actionId, event) -> {
+            if(actionId == EditorInfo.IME_ACTION_DONE) {
+                view.findViewById(R.id.login_button).performClick();
+                return true;
+            }
+            return false;
         });
     }
 

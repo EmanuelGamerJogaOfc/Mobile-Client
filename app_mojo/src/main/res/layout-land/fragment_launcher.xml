@@ -33,6 +33,7 @@
                 android:layout_width="42dp"
                 android:layout_height="42dp"
                 android:contentDescription="@string/app_short_name"
+                android:importantForAccessibility="yes"
                 android:src="@drawable/mobile_client_logo"
                 android:scaleType="fitCenter"
                 app:layout_constraintTop_toTopOf="parent"

@@ -366,4 +366,6 @@
     <string name="local_login_bad_username_text">O nome de usuário deve ter entre 3 a 16 caracteres, deve conter somente letras latinas, número de 0 a 9 e sublinhados.</string>
     <string name="quick_setting_title">Configurações rápidas</string>
     <string name="local_login_invalid_username_inline">Nome de usuário inválido. Use de 3 a 16 letras, números ou sublinhados.</string>
+    <string name="mobile_client_ask_button">Perguntar sobre o Mobile Client</string>
+    <string name="mobile_client_support_url">https://discord.gg/cj2wJyNMK</string>
 </resources>

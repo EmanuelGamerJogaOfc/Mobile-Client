@@ -183,7 +183,7 @@ public class Accounts {
             } else if(backup.has("username")) {
                 // MojoLauncher stores each account as an individual JSON object.
                 // Only import local profiles; never copy Microsoft/Ely.by tokens.
-                String accessToken = backup.optString("accessToken", "0");
+                String accessToken = backup.optString("accessToken", "");
                 String authType = backup.optString("authType", "LOCAL");
                 if(!"0".equals(accessToken) || backup.optBoolean("isMicrosoft", false)
                         || !"LOCAL".equalsIgnoreCase(authType)) {
@@ -215,7 +215,7 @@ public class Accounts {
             for(int i = 0; i < profiles.length(); i++) {
                 JSONObject profile = profiles.optJSONObject(i);
                 if(profile == null) continue;
-                String username = profile.optString("username", "");
+                String username = profile.optString("username", "").trim();
                 if(!username.matches("^[a-zA-Z0-9_]{3,16}$")) continue;
                 if(!knownUsernames.add(username.toLowerCase(java.util.Locale.ROOT))) continue;
 

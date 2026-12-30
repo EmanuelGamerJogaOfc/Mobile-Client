@@ -10,7 +10,7 @@
     <!-- Login strings -->
     <string name="login_online_username_hint">Username</string>
     <string name="login_online_login_label">Login</string>
-    <string name="offline_profile_import">Importar contas offline</string>
+    <string name="offline_profile_import">Add Mojo account / import offline profile</string>
     <string name="offline_profile_export">Exportar todas as contas offline</string>
     <string name="offline_profile_imported">Perfil offline de %1$s importado!</string>
     <string name="offline_profiles_imported">%1$d conta(s) offline importada(s)!</string>

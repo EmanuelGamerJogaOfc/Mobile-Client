@@ -374,4 +374,13 @@
     <string name="home_edit_profile_description">Editar o perfil selecionado do Minecraft</string>
     <string name="offline_profile_import_description">Importar uma conta offline local de um arquivo JSON</string>
     <string name="offline_profile_export_description">Exportar contas offline locais para um arquivo JSON</string>
+    <string name="skin_cape_studio_button">Skins e capas</string>
+    <string name="skin_cape_studio_title">Estúdio de aparência</string>
+    <string name="skin_cape_pick_skin">Escolher skin PNG (64x64 ou 64x32)</string>
+    <string name="skin_cape_pick_cape">Escolher capa PNG (64x32)</string>
+    <string name="skin_cape_saved">Salvo no aparelho: %1$s</string>
+    <string name="skin_cape_invalid_skin">A skin precisa ser PNG de 64x64 ou 64x32.</string>
+    <string name="skin_cape_invalid_cape">A capa precisa ser PNG de 64x32.</string>
+    <string name="skin_cape_not_selected">Nenhuma imagem selecionada ainda.</string>
+    <string name="skin_cape_note">As imagens ficam salvas neste aparelho. Aplicar no Minecraft e o editor 3D ainda estão em desenvolvimento.</string>
 </resources>

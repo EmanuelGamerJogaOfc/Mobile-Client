@@ -22,9 +22,11 @@
 
 
     <TextView
+        android:id="@+id/login_username_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/login_online_username_hint"
+        android:labelFor="@id/login_edit_email"
 
         app:layout_constraintBottom_toTopOf="@+id/login_edit_email"
         app:layout_constraintStart_toStartOf="@+id/login_edit_email" />
@@ -39,6 +41,7 @@
 
         android:layout_marginTop="@dimen/_60sdp"
         android:imeOptions="actionDone|flagNoExtractUi"
+        android:hint="@string/login_online_username_hint"
         android:inputType="text|textNoSuggestions"
         android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"
         android:importantForAutofill="no"
@@ -55,6 +58,7 @@
         android:id="@+id/login_button"
         android:layout_width="0dp"
         android:layout_height="@dimen/_42sdp"
+        android:minHeight="48dp"
         android:layout_marginHorizontal="@dimen/_25sdp"
         android:layout_marginTop="@dimen/padding_heavy"
         android:onClick="loginMC"
@@ -73,6 +77,7 @@
         android:layout_marginTop="@dimen/padding_medium"
         android:gravity="center"
         android:text="@string/local_login_server_warning"
+        android:accessibilityLiveRegion="polite"
         android:textSize="@dimen/_9ssp"
         app:layout_constraintTop_toBottomOf="@id/login_button"
         app:layout_constraintStart_toStartOf="@id/login_button"

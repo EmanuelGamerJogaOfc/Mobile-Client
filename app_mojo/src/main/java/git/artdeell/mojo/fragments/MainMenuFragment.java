@@ -14,6 +14,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.kdt.mcgui.ProgressLayout;
@@ -54,6 +55,7 @@ public class MainMenuFragment extends Fragment {
         Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
         Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
+        Button mAboutButton = view.findViewById(R.id.about_client_button);
 
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
@@ -70,12 +72,23 @@ public class MainMenuFragment extends Fragment {
         mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
 
         mOpenDirectoryButton.setOnClickListener((v)-> openGameDirectory(v.getContext()));
+        mAboutButton.setOnClickListener(v -> showAboutClient());
 
 
         mNewsButton.setOnLongClickListener((v)->{
             Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
             return true;
         });
+    }
+
+    private void showAboutClient() {
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.about_client_title)
+                .setMessage(R.string.about_client_message)
+                .setPositiveButton(R.string.about_client_github, (dialog, which) ->
+                        Tools.openURL(requireActivity(), "https://github.com/EmanuelGamerJogaOfc/Mobile-Client"))
+                .setNegativeButton(android.R.string.ok, null)
+                .show();
     }
 
     private void openGameDirectory(Context context) {

@@ -21,6 +21,7 @@ import com.kdt.mcgui.ProgressLayout;
 import com.kdt.mcgui.mcVersionSpinner;
 
 import git.artdeell.mojo.CustomControlsActivity;
+import git.artdeell.mojo.SkinCapeStudioActivity;
 import git.artdeell.mojo.R;
 
 import git.artdeell.mojo.Tools;
@@ -57,6 +58,7 @@ public class MainMenuFragment extends Fragment {
         Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
         Button mAboutButton = view.findViewById(R.id.about_client_button);
         Button mAskButton = view.findViewById(R.id.ask_mobile_client_button);
+        Button mAppearanceButton = view.findViewById(R.id.skin_cape_studio_button);
 
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
@@ -75,6 +77,7 @@ public class MainMenuFragment extends Fragment {
         mOpenDirectoryButton.setOnClickListener((v)-> openGameDirectory(v.getContext()));
         mAboutButton.setOnClickListener(v -> showAboutClient());
         mAskButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.mobile_client_support_url)));
+        mAppearanceButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), SkinCapeStudioActivity.class)));
 
 
         mNewsButton.setOnLongClickListener((v)->{

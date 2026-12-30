@@ -80,6 +80,22 @@ android {
         }
     }
 
+    signingConfigs {
+        release {
+            def keystorePath = System.getenv("MC_ANDROID_KEYSTORE_PATH")
+            def keystorePassword = System.getenv("MC_ANDROID_KEYSTORE_PASSWORD")
+            def keyAliasValue = System.getenv("MC_ANDROID_KEY_ALIAS")
+            def keyPasswordValue = System.getenv("MC_ANDROID_KEY_PASSWORD")
+
+            if (keystorePath && keystorePassword && keyAliasValue && keyPasswordValue) {
+                storeFile file(keystorePath)
+                storePassword keystorePassword
+                keyAlias keyAliasValue
+                keyPassword keyPasswordValue
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix '.debug'
@@ -101,6 +117,16 @@ android {
         }
 
         release {
+            // A release build must use a new, protected signing key supplied by GitHub Actions.
+            def signingValues = [
+                System.getenv("MC_ANDROID_KEYSTORE_PATH"),
+                System.getenv("MC_ANDROID_KEYSTORE_PASSWORD"),
+                System.getenv("MC_ANDROID_KEY_ALIAS"),
+                System.getenv("MC_ANDROID_KEY_PASSWORD")
+            ]
+            if (signingValues.every { it != null && !it.trim().isEmpty() }) {
+                signingConfig signingConfigs.release
+            }
             // Don't set to true or java.awt will be a.a or something similar.
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

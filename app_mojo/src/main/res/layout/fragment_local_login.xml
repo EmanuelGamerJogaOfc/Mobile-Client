@@ -40,6 +40,7 @@
         android:layout_marginTop="@dimen/_60sdp"
         android:imeOptions="actionDone|flagNoExtractUi"
         android:inputType="text|textNoSuggestions"
+        android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"
         android:importantForAutofill="no"
         android:maxLength="16"
         android:singleLine="true"

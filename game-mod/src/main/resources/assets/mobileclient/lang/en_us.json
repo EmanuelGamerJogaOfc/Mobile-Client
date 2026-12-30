@@ -18,5 +18,6 @@
   "screen.mobileclient.hud.position.top_left": "Top left",
   "screen.mobileclient.hud.position.top_right": "Top right",
   "screen.mobileclient.hud.position.bottom_left": "Bottom left",
-  "screen.mobileclient.hud.position.bottom_right": "Bottom right"
+  "screen.mobileclient.hud.position.bottom_right": "Bottom right",
+  "screen.mobileclient.hud.scale.value": "HUD size: %s"
 }

@@ -582,4 +582,5 @@
     <string name="local_login_invalid_username_inline">Invalid username. Use 3–16 letters, numbers, or underscores.</string>
     <string name="mobile_client_ask_button">Ask about Mobile Client</string>
     <string name="mobile_client_support_url">https://discord.gg/cj2wJyNMK</string>
+    <string name="offline_profile_help">Importa manualmente um arquivo JSON de conta local do Mojo. Contas Microsoft precisam ser adicionadas pelo botão Microsoft.</string>
 </resources>

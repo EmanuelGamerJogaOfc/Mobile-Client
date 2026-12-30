@@ -189,14 +189,31 @@ public class Accounts {
 
             int imported = 0;
             Account lastImported = null;
+            Accounts existingAccounts = load();
+            java.util.HashSet<String> knownUsernames = new java.util.HashSet<>();
+            for(Account existing : existingAccounts.accounts) {
+                if(existing != null && existing.isLocal() && existing.username != null) {
+                    knownUsernames.add(existing.username.toLowerCase(java.util.Locale.ROOT));
+                }
+            }
             for(int i = 0; i < profiles.length(); i++) {
                 JSONObject profile = profiles.optJSONObject(i);
                 if(profile == null) continue;
                 String username = profile.optString("username", "");
                 if(!username.matches("^[a-zA-Z0-9_]{3,16}$")) continue;
-                final String savedProfileId = profile.optString("profileId", "00000000-0000-0000-0000-000000000000");
-                final String savedXuid = profile.has("xuid") && !profile.isNull("xuid") ? profile.optString("xuid", null) : null;
-                final long savedExpiresAt = profile.optLong("expiresAt", 0L);
+                if(!knownUsernames.add(username.toLowerCase(java.util.Locale.ROOT))) continue;
+
+                String profileId = profile.optString("profileId", "");
+                try {
+                    profileId = UUID.fromString(profileId).toString();
+                } catch (IllegalArgumentException invalidProfileId) {
+                    profileId = UUID.nameUUIDFromBytes(("OfflinePlayer:" + username).getBytes(StandardCharsets.UTF_8)).toString();
+                }
+                final String savedProfileId = profileId;
+                String xuid = profile.has("xuid") && !profile.isNull("xuid") ? profile.optString("xuid", null) : null;
+                if(xuid != null && !xuid.matches("[0-9]{1,20}")) xuid = null;
+                final String savedXuid = xuid;
+                final long savedExpiresAt = Math.max(0L, profile.optLong("expiresAt", 0L));
                 lastImported = create(new Setter() {
                     @Override
                     public void writeAccount(Account newAccount) {
@@ -212,7 +229,7 @@ public class Accounts {
                 });
                 imported++;
             }
-            if(imported == 0) throw new IOException("No valid offline accounts were found in this backup.");
+            if(imported == 0) throw new IOException("No new valid offline accounts were found in this backup.");
             setCurrent(lastImported);
             return imported;
         } catch (JSONException e) {

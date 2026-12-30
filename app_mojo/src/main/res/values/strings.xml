@@ -583,4 +583,8 @@
     <string name="mobile_client_ask_button">Ask about Mobile Client</string>
     <string name="mobile_client_support_url">https://discord.gg/cj2wJyNMK</string>
     <string name="offline_profile_help">Manually import a local Mojo account JSON file. Microsoft accounts must be added with the Microsoft sign-in button.</string>
+    <string name="home_version_picker_description">Choose the Minecraft version to launch</string>
+    <string name="home_edit_profile_description">Edit the selected Minecraft profile</string>
+    <string name="offline_profile_import_description">Import a local offline account from a JSON file</string>
+    <string name="offline_profile_export_description">Export local offline accounts to a JSON file</string>
 </resources>

@@ -117,31 +117,33 @@ public final class MobileClientMod implements ClientModInitializer {
 
         if (showFps) {
             context.drawTextWithShadow(client.textRenderer,
-                    Text.literal("FPS: " + client.getCurrentFps()), x, y, white);
+                    Text.translatable("hud.mobileclient.fps", client.getCurrentFps()), x, y, white);
             y += line;
         }
         if (showCps) {
             context.drawTextWithShadow(client.textRenderer,
-                    Text.literal("CPS: " + LEFT_CLICKS.size()), x, y, white);
+                    Text.translatable("hud.mobileclient.cps_approx", LEFT_CLICKS.size()), x, y, white);
             y += line;
         }
         if (showCoordinates) {
             context.drawTextWithShadow(client.textRenderer,
-                    Text.literal(String.format("XYZ: %.1f / %.1f / %.1f",
-                            client.player.getX(), client.player.getY(), client.player.getZ())),
+                    Text.translatable("hud.mobileclient.coordinates",
+                            String.format(java.util.Locale.ROOT, "%.1f", client.player.getX()),
+                            String.format(java.util.Locale.ROOT, "%.1f", client.player.getY()),
+                            String.format(java.util.Locale.ROOT, "%.1f", client.player.getZ())),
                     x, y, white);
             y += line;
         }
         if (showKeys) {
             context.drawTextWithShadow(client.textRenderer,
-                    Text.literal("Teclas: " + pressedKeys(client)), x, y, white);
+                    Text.translatable("hud.mobileclient.keys", pressedKeys(client)), x, y, white);
             y += line;
         }
         if (showPing && client.getNetworkHandler() != null) {
             var entry = client.getNetworkHandler().getPlayerListEntry(client.player.getUuid());
             if (entry != null) {
                 context.drawTextWithShadow(client.textRenderer,
-                        Text.literal("Ping: " + entry.getLatency() + " ms"), x, y, white);
+                        Text.translatable("hud.mobileclient.ping", entry.getLatency()), x, y, white);
             }
         }
     }

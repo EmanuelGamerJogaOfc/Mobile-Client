@@ -80,9 +80,10 @@ public final class MobileClientDesktop {
             JOptionPane.showMessageDialog(owner, "Selecione uma ação primeiro.");
             return;
         }
-        String action = String.valueOf(model.getValueAt(row, 0));
+        String displayAction = String.valueOf(model.getValueAt(row, 0));
+        String action = internalName(displayAction);
         JDialog dialog = new JDialog(owner, "Pressione a nova tecla", true);
-        JLabel prompt = new JLabel("Pressione a tecla desejada para: " + action,
+        JLabel prompt = new JLabel("Pressione a tecla desejada para: " + displayAction,
                 SwingConstants.CENTER);
         prompt.setBorder(BorderFactory.createEmptyBorder(24, 18, 24, 18));
         dialog.add(prompt);
@@ -120,6 +121,18 @@ public final class MobileClientDesktop {
             model.addRow(new Object[]{displayName(entry.getKey()),
                     KeyEvent.getKeyText(entry.getValue())});
         }
+    }
+
+    private String internalName(String displayName) {
+        return switch (displayName) {
+            case "Andar para frente" -> "Forward";
+            case "Andar para trás" -> "Back";
+            case "Mover para esquerda" -> "Left";
+            case "Mover para direita" -> "Right";
+            case "Pular" -> "Jump";
+            case "Inventário" -> "Inventory";
+            default -> throw new IllegalArgumentException("Ação desconhecida: " + displayName);
+        };
     }
 
     private String displayName(String action) {

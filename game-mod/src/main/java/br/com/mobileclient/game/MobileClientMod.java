@@ -73,8 +73,8 @@ public final class MobileClientMod implements ClientModInitializer {
                 showPing = Boolean.parseBoolean(properties.getProperty("ping", "true"));
                 String position = properties.getProperty("position", "top_left");
                 hudPosition = isValidPosition(position) ? position : "top_left";
-                hudX = clampHudCoordinate(parseFloat(properties.getProperty("hud_x", "0.02")));
-                hudY = clampHudCoordinate(parseFloat(properties.getProperty("hud_y", "0.02")));
+                hudX = clampHudCoordinate(Float.parseFloat(properties.getProperty("hud_x", "0.02")));
+                hudY = clampHudCoordinate(Float.parseFloat(properties.getProperty("hud_y", "0.02")));
                 try {
                     hudScale = clampHudScale(Float.parseFloat(properties.getProperty("scale", "1.0")));
                 } catch (NumberFormatException ignored) {

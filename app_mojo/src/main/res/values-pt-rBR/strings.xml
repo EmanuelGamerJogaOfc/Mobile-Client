@@ -368,4 +368,5 @@
     <string name="local_login_invalid_username_inline">Nome de usuário inválido. Use de 3 a 16 letras, números ou sublinhados.</string>
     <string name="mobile_client_ask_button">Perguntar sobre o Mobile Client</string>
     <string name="mobile_client_support_url">https://discord.gg/cj2wJyNMK</string>
+    <string name="offline_profile_import">Adicionar conta do Mojo / importar perfil offline</string>
 </resources>

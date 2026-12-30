@@ -587,4 +587,13 @@
     <string name="home_edit_profile_description">Edit the selected Minecraft profile</string>
     <string name="offline_profile_import_description">Import a local offline account from a JSON file</string>
     <string name="offline_profile_export_description">Export local offline accounts to a JSON file</string>
+    <string name="skin_cape_studio_button">Skins and capes</string>
+    <string name="skin_cape_studio_title">Appearance studio</string>
+    <string name="skin_cape_pick_skin">Choose skin PNG (64x64 or 64x32)</string>
+    <string name="skin_cape_pick_cape">Choose cape PNG (64x32)</string>
+    <string name="skin_cape_saved">Saved locally: %1$s</string>
+    <string name="skin_cape_invalid_skin">Skin must be a PNG sized 64x64 or 64x32.</string>
+    <string name="skin_cape_invalid_cape">Cape must be a PNG sized 64x32.</string>
+    <string name="skin_cape_not_selected">No image selected yet.</string>
+    <string name="skin_cape_note">Images are stored on this device. Applying them to Minecraft and the 3D editor are still being developed.</string>
 </resources>

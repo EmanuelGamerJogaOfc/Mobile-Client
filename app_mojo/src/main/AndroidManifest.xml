@@ -41,6 +41,7 @@
         android:networkSecurityConfig="@xml/netconfig"
         android:enableOnBackInvokedCallback="false"
         tools:ignore="UnusedAttribute">
+        <activity android:name=".SkinCapeStudioActivity" android:exported="false" />
         <activity
             android:name=".MissingStorageActivity"
             android:exported="false" />

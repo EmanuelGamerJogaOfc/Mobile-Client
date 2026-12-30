@@ -33,7 +33,7 @@ public final class MobileClientDesktop {
         JLabel title = new JLabel("MOBILE CLIENT");
         title.setForeground(Color.WHITE);
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 25));
-        JLabel subtitle = new JLabel("Configuração de teclas — Windows e Linux");
+        JLabel subtitle = new JLabel("Configuração de teclas — Windows, macOS e Linux");
         subtitle.setForeground(new Color(190, 205, 235));
 
         JPanel heading = new JPanel(new GridLayout(2, 1, 0, 5));

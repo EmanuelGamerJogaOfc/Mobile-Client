@@ -19,5 +19,6 @@
   "screen.mobileclient.hud.position.top_right": "Superior direita",
   "screen.mobileclient.hud.position.bottom_left": "Inferior esquerda",
   "screen.mobileclient.hud.position.bottom_right": "Inferior direita",
-  "screen.mobileclient.hud.scale.value": "Tamanho do HUD: %s"
+  "screen.mobileclient.hud.scale.value": "Tamanho do HUD: %s",
+  "screen.mobileclient.hud.reset": "Restaurar padrões"
 }

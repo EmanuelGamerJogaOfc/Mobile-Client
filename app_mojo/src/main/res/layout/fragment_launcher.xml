@@ -44,6 +44,7 @@
 				app:layout_constraintEnd_toStartOf="@id/social_divider" />
 			<View
 				android:id="@+id/social_divider"
+				android:importantForAccessibility="no"
 				style="@style/LauncherFragment_Divider"
 				android:layout_marginVertical="@dimen/padding_large"
 				app:layout_constraintTop_toTopOf="@id/news_button"
@@ -112,6 +113,7 @@
 
 	<com.kdt.mcgui.mcVersionSpinner
 		android:id="@+id/mc_version_spinner"
+		android:contentDescription="@string/home_version_picker_description"
 		android:layout_width="0dp"
 		android:layout_height="@dimen/_52sdp"
 		android:background="@android:color/transparent"
@@ -128,6 +130,7 @@
 
 	<ImageButton
 		android:id="@+id/edit_profile_button"
+		android:contentDescription="@string/home_edit_profile_description"
 		android:layout_width="@dimen/_52sdp"
 		android:layout_height="@dimen/_52sdp"
 		android:background="?android:attr/selectableItemBackground"

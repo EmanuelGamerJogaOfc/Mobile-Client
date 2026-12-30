@@ -115,6 +115,18 @@ public final class MobileClientMod implements ClientModInitializer {
         }
     }
 
+    static void resetHudSettings() {
+        hudEnabled = true;
+        showFps = true;
+        showCps = true;
+        showCoordinates = true;
+        showKeys = true;
+        showPing = true;
+        hudPosition = "top_left";
+        hudScale = 1.0f;
+        saveConfig();
+    }
+
     static void cycleHudPosition() {
         hudPosition = switch (hudPosition) {
             case "top_left" -> "top_right";

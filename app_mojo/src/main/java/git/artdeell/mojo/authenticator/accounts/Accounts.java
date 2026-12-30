@@ -180,6 +180,22 @@ public class Accounts {
                 JSONObject legacy = new JSONObject();
                 legacy.put("username", backup.optString("username", ""));
                 profiles.put(legacy);
+            } else if(backup.has("username")) {
+                // MojoLauncher stores each account as an individual JSON object.
+                // Only import local profiles; never copy Microsoft/Ely.by tokens.
+                String accessToken = backup.optString("accessToken", "0");
+                String authType = backup.optString("authType", "LOCAL");
+                if(!"0".equals(accessToken) || backup.optBoolean("isMicrosoft", false)
+                        || !"LOCAL".equalsIgnoreCase(authType)) {
+                    throw new IOException("Only local/offline Mojo accounts can be imported.");
+                }
+                profiles = new org.json.JSONArray();
+                JSONObject localProfile = new JSONObject();
+                localProfile.put("username", backup.optString("username", ""));
+                localProfile.put("profileId", backup.optString("profileId", ""));
+                if(backup.has("xuid") && !backup.isNull("xuid")) localProfile.put("xuid", backup.optString("xuid"));
+                localProfile.put("expiresAt", backup.optLong("expiresAt", 0L));
+                profiles.put(localProfile);
             } else {
                 throw new IOException("This is not a supported offline accounts backup.");
             }

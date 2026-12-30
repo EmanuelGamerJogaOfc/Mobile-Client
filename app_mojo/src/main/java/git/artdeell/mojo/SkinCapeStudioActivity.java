@@ -55,10 +55,18 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
         skin.setText(R.string.skin_cape_pick_skin);
         skin.setOnClickListener(v -> { selectingSkin = true; imagePicker.launch(new String[]{"image/png"}); });
         root.addView(skin);
+        Button showSkin = new Button(this);
+        showSkin.setText(R.string.skin_cape_show_skin);
+        showSkin.setOnClickListener(v -> loadSaved("skin.png"));
+        root.addView(showSkin);
         Button cape = new Button(this);
         cape.setText(R.string.skin_cape_pick_cape);
         cape.setOnClickListener(v -> { selectingSkin = false; imagePicker.launch(new String[]{"image/png"}); });
         root.addView(cape);
+        Button showCape = new Button(this);
+        showCape.setText(R.string.skin_cape_show_cape);
+        showCape.setOnClickListener(v -> loadSaved("cape.png"));
+        root.addView(showCape);
         TextView note = new TextView(this);
         note.setText(R.string.skin_cape_note);
         note.setTextColor(Color.LTGRAY);
@@ -103,6 +111,8 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
             if (bitmap != null) {
                 preview.setImageBitmap(bitmap);
                 status.setText(getString(R.string.skin_cape_saved, name));
+            } else {
+                status.setText(R.string.skin_cape_not_selected);
             }
         }
     }

@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.view.inputmethod.EditorInfo;
 import android.view.View;
 import android.widget.EditText;
+import android.text.Editable;
+import android.text.TextWatcher;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -35,6 +37,7 @@ public class LocalLoginFragment extends Fragment {
         view.findViewById(R.id.login_button).setOnClickListener(v -> {
             if(!checkEditText()) {
                 Context context = v.getContext();
+                mUsernameEditText.setError(context.getString(R.string.local_login_invalid_username_inline));
                 Tools.dialog(context, context.getString(R.string.local_login_bad_username_title), context.getString(R.string.local_login_bad_username_text));
                 return;
             }
@@ -44,8 +47,17 @@ public class LocalLoginFragment extends Fragment {
 
             Tools.swapFragment(requireActivity(), MainMenuFragment.class, MainMenuFragment.TAG, null);
         });
+        mUsernameEditText.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                mUsernameEditText.setError(null);
+            }
+            @Override public void afterTextChanged(Editable editable) { }
+        });
         mUsernameEditText.setOnEditorActionListener((textView, actionId, event) -> {
-            if(actionId == EditorInfo.IME_ACTION_DONE) {
+            if(actionId == EditorInfo.IME_ACTION_DONE
+                    || (event != null && event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER
+                    && event.getAction() == android.view.KeyEvent.ACTION_DOWN)) {
                 view.findViewById(R.id.login_button).performClick();
                 return true;
             }

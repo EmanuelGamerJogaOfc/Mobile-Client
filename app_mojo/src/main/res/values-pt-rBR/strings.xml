@@ -370,4 +370,8 @@
     <string name="mobile_client_support_url">https://discord.gg/cj2wJyNMK</string>
     <string name="offline_profile_import">Adicionar conta do Mojo / importar perfil offline</string>
     <string name="offline_profile_help">Importa manualmente um arquivo JSON de conta local do Mojo. Contas Microsoft precisam ser adicionadas pelo botão Microsoft.</string>
+    <string name="home_version_picker_description">Escolher a versão do Minecraft para iniciar</string>
+    <string name="home_edit_profile_description">Editar o perfil selecionado do Minecraft</string>
+    <string name="offline_profile_import_description">Importar uma conta offline local de um arquivo JSON</string>
+    <string name="offline_profile_export_description">Exportar contas offline locais para um arquivo JSON</string>
 </resources>

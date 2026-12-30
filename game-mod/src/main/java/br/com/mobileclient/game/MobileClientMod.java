@@ -4,61 +4,100 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.Properties;
 
 public final class MobileClientMod implements ClientModInitializer {
     private static final Deque<Long> LEFT_CLICKS = new ArrayDeque<>();
-    private static boolean hudEnabled = true;
+    static boolean hudEnabled = true;
+    static boolean showFps = true;
+    static boolean showCps = true;
+    static boolean showCoordinates = true;
+    static boolean showKeys = true;
+    static boolean showPing = true;
     private static boolean previousLeftDown;
-    private static KeyBinding toggleHudKey;
+    private static KeyBinding openMenuKey;
+    private static final Path CONFIG = FabricLoader.getInstance()
+            .getConfigDir().resolve("mobileclient.properties");
 
     @Override
     public void onInitializeClient() {
-        toggleHudKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.mobileclient.toggle_hud",
+        loadConfig();
+        openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.mobileclient.open_menu",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
                 "category.mobileclient"
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (toggleHudKey.wasPressed()) {
-                hudEnabled = !hudEnabled;
-                if (client.player != null) {
-                    client.player.sendMessage(Text.literal(
-                            "Mobile Client HUD: " + (hudEnabled ? "ativado" : "desativado")
-                    ), true);
-                }
+            while (openMenuKey.wasPressed()) {
+                client.setScreen(new HudSettingsScreen());
             }
             trackClicks(client);
         });
 
-        HudRenderCallback.EVENT.register((drawContext, tickCounter) -> renderHud(
-                MinecraftClient.getInstance(), drawContext
-        ));
+        HudRenderCallback.EVENT.register((drawContext, tickCounter) ->
+                renderHud(MinecraftClient.getInstance(), drawContext));
+    }
+
+    private static void loadConfig() {
+        Properties properties = new Properties();
+        if (Files.isRegularFile(CONFIG)) {
+            try (InputStream input = Files.newInputStream(CONFIG)) {
+                properties.load(input);
+                hudEnabled = Boolean.parseBoolean(properties.getProperty("hud", "true"));
+                showFps = Boolean.parseBoolean(properties.getProperty("fps", "true"));
+                showCps = Boolean.parseBoolean(properties.getProperty("cps", "true"));
+                showCoordinates = Boolean.parseBoolean(properties.getProperty("coordinates", "true"));
+                showKeys = Boolean.parseBoolean(properties.getProperty("keys", "true"));
+                showPing = Boolean.parseBoolean(properties.getProperty("ping", "true"));
+            } catch (IOException ignored) {
+                // Defaults remain enabled if the configuration cannot be read.
+            }
+        }
+    }
+
+    static void saveConfig() {
+        Properties properties = new Properties();
+        properties.setProperty("hud", Boolean.toString(hudEnabled));
+        properties.setProperty("fps", Boolean.toString(showFps));
+        properties.setProperty("cps", Boolean.toString(showCps));
+        properties.setProperty("coordinates", Boolean.toString(showCoordinates));
+        properties.setProperty("keys", Boolean.toString(showKeys));
+        properties.setProperty("ping", Boolean.toString(showPing));
+        try {
+            Files.createDirectories(CONFIG.getParent());
+            try (OutputStream output = Files.newOutputStream(CONFIG)) {
+                properties.store(output, "Mobile Client HUD settings");
+            }
+        } catch (IOException ignored) {
+            // The current session still works if settings cannot be persisted.
+        }
     }
 
     private static void trackClicks(MinecraftClient client) {
-        if (client.getWindow() == null) return;
         boolean leftDown = GLFW.glfwGetMouseButton(
                 client.getWindow().getHandle(), GLFW.GLFW_MOUSE_BUTTON_LEFT
         ) == GLFW.GLFW_PRESS;
         if (leftDown && !previousLeftDown) {
-            long now = System.currentTimeMillis();
-            LEFT_CLICKS.addLast(now);
+            LEFT_CLICKS.addLast(System.currentTimeMillis());
         }
         previousLeftDown = leftDown;
-        trimClicks(System.currentTimeMillis());
-    }
-
-    private static void trimClicks(long now) {
+        long now = System.currentTimeMillis();
         while (!LEFT_CLICKS.isEmpty() && now - LEFT_CLICKS.peekFirst() > 1000L) {
             LEFT_CLICKS.removeFirst();
         }
@@ -72,26 +111,33 @@ public final class MobileClientMod implements ClientModInitializer {
         int y = 8;
         int line = 12;
         int white = 0xFFFFFF;
-        int accent = 0x65B5FF;
-
-        context.drawTextWithShadow(client.textRenderer, Text.literal("MOBILE CLIENT"), x, y, accent);
-        y += line;
-        context.drawTextWithShadow(client.textRenderer,
-                Text.literal("FPS: " + client.getCurrentFps()), x, y, white);
-        y += line;
-        context.drawTextWithShadow(client.textRenderer,
-                Text.literal("CPS: " + LEFT_CLICKS.size()), x, y, white);
-        y += line;
-        context.drawTextWithShadow(client.textRenderer,
-                Text.literal(String.format("XYZ: %.1f / %.1f / %.1f",
-                        client.player.getX(), client.player.getY(), client.player.getZ())),
-                x, y, white);
-        y += line;
-        context.drawTextWithShadow(client.textRenderer,
-                Text.literal("Teclas: " + pressedKeys(client)), x, y, white);
+        context.drawTextWithShadow(client.textRenderer, Text.literal("MOBILE CLIENT"),
+                x, y, 0x65B5FF);
         y += line;
 
-        if (client.getNetworkHandler() != null) {
+        if (showFps) {
+            context.drawTextWithShadow(client.textRenderer,
+                    Text.literal("FPS: " + client.getCurrentFps()), x, y, white);
+            y += line;
+        }
+        if (showCps) {
+            context.drawTextWithShadow(client.textRenderer,
+                    Text.literal("CPS: " + LEFT_CLICKS.size()), x, y, white);
+            y += line;
+        }
+        if (showCoordinates) {
+            context.drawTextWithShadow(client.textRenderer,
+                    Text.literal(String.format("XYZ: %.1f / %.1f / %.1f",
+                            client.player.getX(), client.player.getY(), client.player.getZ())),
+                    x, y, white);
+            y += line;
+        }
+        if (showKeys) {
+            context.drawTextWithShadow(client.textRenderer,
+                    Text.literal("Teclas: " + pressedKeys(client)), x, y, white);
+            y += line;
+        }
+        if (showPing && client.getNetworkHandler() != null) {
             var entry = client.getNetworkHandler().getPlayerListEntry(client.player.getUuid());
             if (entry != null) {
                 context.drawTextWithShadow(client.textRenderer,

@@ -16,6 +16,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Properties;
@@ -79,13 +81,26 @@ public final class MobileClientMod implements ClientModInitializer {
         properties.setProperty("coordinates", Boolean.toString(showCoordinates));
         properties.setProperty("keys", Boolean.toString(showKeys));
         properties.setProperty("ping", Boolean.toString(showPing));
+        Path temporary = CONFIG.resolveSibling(CONFIG.getFileName() + ".tmp");
         try {
             Files.createDirectories(CONFIG.getParent());
-            try (OutputStream output = Files.newOutputStream(CONFIG)) {
+            try (OutputStream output = Files.newOutputStream(temporary)) {
                 properties.store(output, "Mobile Client HUD settings");
             }
+            try {
+                Files.move(temporary, CONFIG, StandardCopyOption.REPLACE_EXISTING,
+                        StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException ignored) {
+                Files.move(temporary, CONFIG, StandardCopyOption.REPLACE_EXISTING);
+            }
         } catch (IOException ignored) {
-            // The current session still works if settings cannot be persisted.
+            // Keep the current session usable if the disk is unavailable.
+        } finally {
+            try {
+                Files.deleteIfExists(temporary);
+            } catch (IOException ignored) {
+                // A leftover temporary file is harmless and will be replaced next save.
+            }
         }
     }
 

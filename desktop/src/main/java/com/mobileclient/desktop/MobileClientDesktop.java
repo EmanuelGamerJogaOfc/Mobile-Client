@@ -4,6 +4,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.KeyEvent;
+import java.net.URI;
 import java.awt.KeyboardFocusManager;
 import java.util.Map;
 
@@ -49,10 +50,12 @@ public final class MobileClientDesktop {
 
         JButton change = new JButton("Configurar tecla");
         JButton reset = new JButton("Restaurar padrões");
+        JButton discord = new JButton("Discord");
         change.setEnabled(false);
         table.getSelectionModel().addListSelectionListener(event ->
                 change.setEnabled(table.getSelectedRow() >= 0));
         change.addActionListener(event -> capture(frame, table));
+        discord.addActionListener(event -> openDiscord(frame));
         reset.addActionListener(event -> {
             int answer = JOptionPane.showConfirmDialog(frame,
                     "Restaurar todas as teclas para os valores padrão?",
@@ -67,6 +70,7 @@ public final class MobileClientDesktop {
         actions.setOpaque(false);
         actions.add(change);
         actions.add(reset);
+        actions.add(discord);
 
         JLabel status = new JLabel("Base desktop inicial: o motor do Minecraft ainda não está integrado.");
         status.setForeground(new Color(255, 220, 150));
@@ -81,6 +85,20 @@ public final class MobileClientDesktop {
         root.add(bottom, BorderLayout.SOUTH);
         frame.setContentPane(root);
         frame.setVisible(true);
+    }
+
+    private void openDiscord(JFrame owner) {
+        try {
+            if (!Desktop.isDesktopSupported()
+                    || !Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+                throw new UnsupportedOperationException("Navegador não disponível neste sistema.");
+            }
+            Desktop.getDesktop().browse(URI.create("https://discord.gg/cj2wJyNMK"));
+        } catch (Exception error) {
+            JOptionPane.showMessageDialog(owner,
+                    "Não foi possível abrir o convite do Discord: " + error.getMessage(),
+                    "Discord", JOptionPane.WARNING_MESSAGE);
+        }
     }
 
     private void capture(JFrame owner, JTable table) {

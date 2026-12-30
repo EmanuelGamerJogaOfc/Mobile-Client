@@ -43,15 +43,24 @@ public final class MobileClientDesktop {
         JTable table = new JTable(model);
         table.setRowHeight(30);
         table.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 14));
+        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.getTableHeader().setReorderingAllowed(false);
         refresh();
 
         JButton change = new JButton("Configurar tecla");
         JButton reset = new JButton("Restaurar padrões");
+        change.setEnabled(false);
+        table.getSelectionModel().addListSelectionListener(event ->
+                change.setEnabled(table.getSelectedRow() >= 0));
         change.addActionListener(event -> capture(frame, table));
         reset.addActionListener(event -> {
-            bindings.reset();
-            refresh();
+            int answer = JOptionPane.showConfirmDialog(frame,
+                    "Restaurar todas as teclas para os valores padrão?",
+                    "Confirmar restauração", JOptionPane.YES_NO_OPTION);
+            if (answer == JOptionPane.YES_OPTION) {
+                bindings.reset();
+                refresh();
+            }
         });
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT));
@@ -76,10 +85,8 @@ public final class MobileClientDesktop {
 
     private void capture(JFrame owner, JTable table) {
         int row = table.getSelectedRow();
-        if (row < 0) {
-            JOptionPane.showMessageDialog(owner, "Selecione uma ação primeiro.");
-            return;
-        }
+        if (row < 0) return;
+
         String displayAction = String.valueOf(model.getValueAt(row, 0));
         String action = internalName(displayAction);
         JDialog dialog = new JDialog(owner, "Pressione a nova tecla", true);
@@ -89,17 +96,24 @@ public final class MobileClientDesktop {
         dialog.add(prompt);
         dialog.setSize(390, 130);
         dialog.setLocationRelativeTo(owner);
+        dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
         java.awt.KeyEventDispatcher dispatcher = event -> {
             if (event.getID() != KeyEvent.KEY_PRESSED) return false;
-            if (event.getKeyCode() == KeyEvent.VK_ESCAPE) {
+            int code = event.getKeyCode();
+            if (code == KeyEvent.VK_ESCAPE) {
                 dialog.dispose();
                 return true;
             }
-            if (event.getKeyCode() == KeyEvent.VK_UNDEFINED) return true;
-            bindings.save(action, event.getKeyCode());
-            refresh();
-            dialog.dispose();
+            if (code == KeyEvent.VK_UNDEFINED || isModifierOnly(code)) return true;
+            try {
+                bindings.save(action, code);
+                refresh();
+                dialog.dispose();
+            } catch (IllegalArgumentException error) {
+                JOptionPane.showMessageDialog(dialog, error.getMessage(),
+                        "Tecla indisponível", JOptionPane.WARNING_MESSAGE);
+            }
             return true;
         };
         dialog.addWindowListener(new java.awt.event.WindowAdapter() {
@@ -113,6 +127,12 @@ public final class MobileClientDesktop {
             }
         });
         dialog.setVisible(true);
+    }
+
+    private boolean isModifierOnly(int code) {
+        return code == KeyEvent.VK_SHIFT || code == KeyEvent.VK_CONTROL
+                || code == KeyEvent.VK_ALT || code == KeyEvent.VK_META
+                || code == KeyEvent.VK_ALT_GRAPH;
     }
 
     private void refresh() {

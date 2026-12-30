@@ -52,10 +52,9 @@ public class LocalLoginFragment extends Fragment {
         String text = mUsernameEditText.getText().toString();
 
         Matcher matcher = mUsernameValidationPattern.matcher(text);
-        return !(text.isEmpty()
-                || text.length() < 3
-                || text.length() > 16
-                || !matcher.find()
-        );
+        return !text.isEmpty()
+                && text.length() >= 3
+                && text.length() <= 16
+                && matcher.matches();
     }
 }

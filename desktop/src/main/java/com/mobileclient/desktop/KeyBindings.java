@@ -37,6 +37,12 @@ public final class KeyBindings {
         if (keyCode <= 0) {
             throw new IllegalArgumentException("A valid key is required");
         }
+        for (Map.Entry<String, Integer> entry : load().entrySet()) {
+            if (!entry.getKey().equals(action) && entry.getValue() == keyCode) {
+                throw new IllegalArgumentException("Essa tecla já está sendo usada por: "
+                        + entry.getKey());
+            }
+        }
         preferences.putInt(action, keyCode);
     }
 

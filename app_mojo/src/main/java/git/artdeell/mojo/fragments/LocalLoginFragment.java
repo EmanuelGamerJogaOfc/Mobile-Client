@@ -43,7 +43,7 @@ public class LocalLoginFragment extends Fragment {
             }
 
             ExtraCore.setValue(ExtraConstants.MOJANG_LOGIN_TODO, new String[]{
-                    mUsernameEditText.getText().toString(), "" });
+                    mUsernameEditText.getText().toString().trim(), "" });
 
             Tools.swapFragment(requireActivity(), MainMenuFragment.class, MainMenuFragment.TAG, null);
         });
@@ -69,7 +69,7 @@ public class LocalLoginFragment extends Fragment {
     /** @return Whether the mail (and password) text are eligible to make an auth request  */
     private boolean checkEditText(){
 
-        String text = mUsernameEditText.getText().toString();
+        String text = mUsernameEditText.getText().toString().trim();
 
         Matcher matcher = mUsernameValidationPattern.matcher(text);
         return !text.isEmpty()

@@ -15,37 +15,38 @@ public final class HudSettingsScreen extends Screen {
 
     @Override
     protected void init() {
-        int buttonWidth = Math.min(230, Math.max(120, width - 24));
+        int buttonWidth = Math.min(230, Math.max(100, width - 16));
+        int buttonHeight = Math.max(14, Math.min(20, (height - 54) / 7));
+        int gap = Math.max(1, Math.min(7, (height - 50 - buttonHeight * 7) / 6));
+        int contentHeight = buttonHeight * 7 + gap * 6;
         int x = (width - buttonWidth) / 2;
-        int gap = Math.max(22, Math.min(27, (height - 72) / 7));
-        int contentHeight = gap * 6 + 20;
-        int y = Math.max(42, (height - contentHeight) / 2);
+        int y = Math.max(28, (height - contentHeight) / 2);
 
-        addToggle(x, y, buttonWidth, "screen.mobileclient.hud.enabled",
+        addToggle(x, y, buttonWidth, buttonHeight, "screen.mobileclient.hud.enabled",
                 () -> MobileClientMod.hudEnabled, value -> MobileClientMod.hudEnabled = value);
-        addToggle(x, y + gap, buttonWidth, "screen.mobileclient.hud.fps",
+        addToggle(x, y + (buttonHeight + gap), buttonWidth, buttonHeight, "screen.mobileclient.hud.fps",
                 () -> MobileClientMod.showFps, value -> MobileClientMod.showFps = value);
-        addToggle(x, y + gap * 2, buttonWidth, "screen.mobileclient.hud.cps",
+        addToggle(x, y + (buttonHeight + gap) * 2, buttonWidth, buttonHeight, "screen.mobileclient.hud.cps",
                 () -> MobileClientMod.showCps, value -> MobileClientMod.showCps = value);
-        addToggle(x, y + gap * 3, buttonWidth, "screen.mobileclient.hud.coordinates",
+        addToggle(x, y + (buttonHeight + gap) * 3, buttonWidth, buttonHeight, "screen.mobileclient.hud.coordinates",
                 () -> MobileClientMod.showCoordinates, value -> MobileClientMod.showCoordinates = value);
-        addToggle(x, y + gap * 4, buttonWidth, "screen.mobileclient.hud.keys",
+        addToggle(x, y + (buttonHeight + gap) * 4, buttonWidth, buttonHeight, "screen.mobileclient.hud.keys",
                 () -> MobileClientMod.showKeys, value -> MobileClientMod.showKeys = value);
-        addToggle(x, y + gap * 5, buttonWidth, "screen.mobileclient.hud.ping",
+        addToggle(x, y + (buttonHeight + gap) * 5, buttonWidth, buttonHeight, "screen.mobileclient.hud.ping",
                 () -> MobileClientMod.showPing, value -> MobileClientMod.showPing = value);
 
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.done"), button -> close())
-                .dimensions(x, y + gap * 6, buttonWidth, 20).build());
+                .dimensions(x, y + (buttonHeight + gap) * 6, buttonWidth, buttonHeight).build());
     }
 
-    private void addToggle(int x, int y, int width, String translationKey,
+    private void addToggle(int x, int y, int width, int height, String translationKey,
                            BooleanSupplier getter, Consumer<Boolean> setter) {
         ButtonWidget button = ButtonWidget.builder(toggleText(translationKey, getter.getAsBoolean()), widget -> {
             boolean enabled = !getter.getAsBoolean();
             setter.accept(enabled);
             widget.setMessage(toggleText(translationKey, enabled));
             MobileClientMod.saveConfig();
-        }).dimensions(x, y, width, 20).build();
+        }).dimensions(x, y, width, height).build();
         addDrawableChild(button);
     }
 
@@ -58,7 +59,7 @@ public final class HudSettingsScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
-        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 18, 0xFFFFFF);
+        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 12, 0xFFFFFF);
     }
 
     @Override

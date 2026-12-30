@@ -16,6 +16,7 @@ dependencyResolutionManagement {
 
 rootProject.name='MojoLauncher'
 include ':app_mojo'
+include ':desktop'
 
 include ':forge_installer'
 include ':NoBlocklist'

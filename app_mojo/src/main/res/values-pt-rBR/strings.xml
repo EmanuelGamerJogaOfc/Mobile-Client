@@ -383,4 +383,6 @@
     <string name="skin_cape_invalid_cape">A capa precisa ser PNG de 64x32.</string>
     <string name="skin_cape_not_selected">Nenhuma imagem selecionada ainda.</string>
     <string name="skin_cape_note">As imagens ficam salvas neste aparelho. Aplicar no Minecraft e o editor 3D ainda estão em desenvolvimento.</string>
+    <string name="skin_cape_show_skin">Ver skin salva</string>
+    <string name="skin_cape_show_cape">Ver capa salva</string>
 </resources>

@@ -17,7 +17,7 @@ Primeiro módulo de recursos dentro do jogo, separado do aplicativo launcher.
 - Ping quando o jogador está conectado a um servidor.
 - Tecla Right Shift para abrir o menu de configurações do HUD.
 
-O HUD é local: cada jogador que quiser vê-lo precisa instalar o mod. O menu permite ativar/desativar o HUD, FPS, CPS, coordenadas, teclas e ping; as escolhas são salvas em `config/mobileclient.properties`. O CPS é uma estimativa por polling e pode não registrar todos os cliques em situações de FPS baixo.
+O HUD é local: cada jogador que quiser vê-lo precisa instalar o mod. O menu permite ativar/desativar o HUD, FPS, CPS, coordenadas, teclas e ping; as escolhas são salvas em `config/mobileclient.properties`. O CPS é uma estimativa por polling e pode não registrar todos os cliques em situações de FPS baixo. A contagem usa tempo monotônico e é zerada quando a janela do jogo perde o foco, evitando que cliques feitos fora do Minecraft entrem na medição.
 
 ## Compilar
 

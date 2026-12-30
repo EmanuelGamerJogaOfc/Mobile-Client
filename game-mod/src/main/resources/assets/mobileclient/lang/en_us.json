@@ -8,5 +8,10 @@
   "screen.mobileclient.hud.coordinates": "Coordinates",
   "screen.mobileclient.hud.keys": "Pressed keys",
   "screen.mobileclient.hud.ping": "Ping",
-  "screen.mobileclient.toggle": "%s: %s"
+  "screen.mobileclient.toggle": "%s: %s",
+  "hud.mobileclient.fps": "FPS: %s",
+  "hud.mobileclient.cps_approx": "CPS (approx.): %s",
+  "hud.mobileclient.coordinates": "XYZ: %s / %s / %s",
+  "hud.mobileclient.keys": "Keys: %s",
+  "hud.mobileclient.ping": "Ping: %s ms"
 }

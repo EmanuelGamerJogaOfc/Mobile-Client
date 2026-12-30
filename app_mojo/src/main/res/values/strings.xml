@@ -580,4 +580,6 @@
     <string name="about_client_message">O Mobile Client foi feito pensando no seu aparelho!\nEle é 100% código aberto.\n\nFeito com Claude e ChatGPT\nDono: EmanuelGamerJogaOfc no GitHub.</string>
     <string name="about_client_github">Abrir GitHub</string>
     <string name="local_login_invalid_username_inline">Invalid username. Use 3–16 letters, numbers, or underscores.</string>
+    <string name="mobile_client_ask_button">Ask about Mobile Client</string>
+    <string name="mobile_client_support_url">https://discord.gg/cj2wJyNMK</string>
 </resources>

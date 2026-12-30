@@ -19,7 +19,6 @@ import com.kdt.mcgui.ProgressLayout;
 
 import git.artdeell.mojo.R;
 import git.artdeell.mojo.Tools;
-import git.artdeell.mojo.authenticator.accounts.Account;
 import git.artdeell.mojo.authenticator.accounts.Accounts;
 import git.artdeell.mojo.progresskeeper.ProgressKeeper;
 
@@ -56,12 +55,12 @@ public class SelectAuthFragment extends Fragment {
     private void writeOfflineProfile(Uri uri) {
         if(uri == null) return;
         try {
-            Account account = Accounts.getCurrent();
+            int exported;
             try(OutputStream output = requireContext().getContentResolver().openOutputStream(uri)) {
                 if(output == null) throw new java.io.IOException("Could not open the selected file.");
-                Accounts.exportLocalProfile(account, output);
+                exported = Accounts.exportLocalProfiles(output);
             }
-            Toast.makeText(requireContext(), R.string.offline_profile_exported, Toast.LENGTH_LONG).show();
+            Toast.makeText(requireContext(), getString(R.string.offline_profiles_exported, exported), Toast.LENGTH_LONG).show();
         } catch (Exception e) {
             Toast.makeText(requireContext(), getString(R.string.offline_profile_export_error, e.getMessage()), Toast.LENGTH_LONG).show();
         }
@@ -71,8 +70,9 @@ public class SelectAuthFragment extends Fragment {
         if(uri == null) return;
         try(InputStream input = requireContext().getContentResolver().openInputStream(uri)) {
             if(input == null) throw new java.io.IOException("Could not open the selected file.");
-            Account account = Accounts.importLocalProfile(input);
-            Toast.makeText(requireContext(), getString(R.string.offline_profile_imported, account.username), Toast.LENGTH_LONG).show();
+            if(input == null) throw new java.io.IOException("Could not open the selected file.");
+            int imported = Accounts.importLocalProfiles(input);
+            Toast.makeText(requireContext(), getString(R.string.offline_profiles_imported, imported), Toast.LENGTH_LONG).show();
         } catch (Exception e) {
             Toast.makeText(requireContext(), getString(R.string.offline_profile_import_error, e.getMessage()), Toast.LENGTH_LONG).show();
         }

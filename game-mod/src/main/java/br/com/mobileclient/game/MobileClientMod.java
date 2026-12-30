@@ -90,15 +90,24 @@ public final class MobileClientMod implements ClientModInitializer {
     }
 
     private static void trackClicks(MinecraftClient client) {
-        boolean leftDown = GLFW.glfwGetMouseButton(
-                client.getWindow().getHandle(), GLFW.GLFW_MOUSE_BUTTON_LEFT
-        ) == GLFW.GLFW_PRESS;
+        long window = client.getWindow().getHandle();
+        boolean focused = GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_FOCUSED) == GLFW.GLFW_TRUE;
+        if (!focused) {
+            // Avoid counting a held mouse button again after the game regains focus.
+            previousLeftDown = false;
+            LEFT_CLICKS.clear();
+            return;
+        }
+
+        boolean leftDown = GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT)
+                == GLFW.GLFW_PRESS;
+        long now = System.nanoTime();
         if (leftDown && !previousLeftDown) {
-            LEFT_CLICKS.addLast(System.currentTimeMillis());
+            LEFT_CLICKS.addLast(now);
         }
         previousLeftDown = leftDown;
-        long now = System.currentTimeMillis();
-        while (!LEFT_CLICKS.isEmpty() && now - LEFT_CLICKS.peekFirst() > 1000L) {
+        while (!LEFT_CLICKS.isEmpty()
+                && now - LEFT_CLICKS.peekFirst() > 1_000_000_000L) {
             LEFT_CLICKS.removeFirst();
         }
     }

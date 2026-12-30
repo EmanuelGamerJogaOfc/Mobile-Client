@@ -73,8 +73,8 @@ public final class MobileClientMod implements ClientModInitializer {
                 showPing = Boolean.parseBoolean(properties.getProperty("ping", "true"));
                 String position = properties.getProperty("position", "top_left");
                 hudPosition = isValidPosition(position) ? position : "top_left";
-                hudX = clampHudCoordinate(Float.parseFloat(properties.getProperty("hud_x", "0.02")));
-                hudY = clampHudCoordinate(Float.parseFloat(properties.getProperty("hud_y", "0.02")));
+                hudX = clampHudCoordinate(Float.parseFloat(properties.getProperty("hud_x", position.endsWith("right") ? "0.85" : "0.02")));
+                hudY = clampHudCoordinate(Float.parseFloat(properties.getProperty("hud_y", position.startsWith("bottom") ? "0.75" : "0.02")));
                 try {
                     hudScale = clampHudScale(Float.parseFloat(properties.getProperty("scale", "1.0")));
                 } catch (NumberFormatException ignored) {
@@ -142,6 +142,8 @@ public final class MobileClientMod implements ClientModInitializer {
             case "bottom_right" -> "bottom_left";
             default -> "top_left";
         };
+        hudX = hudPosition.endsWith("right") ? 0.85f : 0.02f;
+        hudY = hudPosition.startsWith("bottom") ? 0.75f : 0.02f;
         saveConfig();
     }
 
@@ -226,8 +228,6 @@ public final class MobileClientMod implements ClientModInitializer {
         for (Text line : lines) {
             maxWidth = Math.max(maxWidth, client.textRenderer.getWidth(line));
         }
-        boolean right = hudPosition.endsWith("right");
-        boolean bottom = hudPosition.startsWith("bottom");
         int logicalWidth = (int) (client.getWindow().getScaledWidth() / hudScale);
         int logicalHeight = (int) (client.getWindow().getScaledHeight() / hudScale);
         int x = Math.max(0, Math.min(logicalWidth - maxWidth,

@@ -1,4 +1,12 @@
 {
   "key.mobileclient.open_menu": "Abrir configurações do Mobile Client",
-  "category.mobileclient": "Mobile Client"
+  "category.mobileclient": "Mobile Client",
+  "screen.mobileclient.hud.title": "Configurações do Mobile Client",
+  "screen.mobileclient.hud.enabled": "HUD geral",
+  "screen.mobileclient.hud.fps": "FPS",
+  "screen.mobileclient.hud.cps": "CPS",
+  "screen.mobileclient.hud.coordinates": "Coordenadas",
+  "screen.mobileclient.hud.keys": "Teclas pressionadas",
+  "screen.mobileclient.hud.ping": "Ping",
+  "screen.mobileclient.toggle": "%s: %s"
 }

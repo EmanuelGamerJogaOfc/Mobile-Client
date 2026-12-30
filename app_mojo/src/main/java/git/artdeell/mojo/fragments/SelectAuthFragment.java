@@ -70,7 +70,6 @@ public class SelectAuthFragment extends Fragment {
         if(uri == null) return;
         try(InputStream input = requireContext().getContentResolver().openInputStream(uri)) {
             if(input == null) throw new java.io.IOException("Could not open the selected file.");
-            if(input == null) throw new java.io.IOException("Could not open the selected file.");
             int imported = Accounts.importLocalProfiles(input);
             Toast.makeText(requireContext(), getString(R.string.offline_profiles_imported, imported), Toast.LENGTH_LONG).show();
         } catch (Exception e) {

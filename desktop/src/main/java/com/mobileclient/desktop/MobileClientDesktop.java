@@ -4,6 +4,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.KeyEvent;
+import java.awt.KeyboardFocusManager;
 import java.util.Map;
 
 /** Initial Windows/Linux desktop shell and editable keyboard settings. */
@@ -87,26 +88,49 @@ public final class MobileClientDesktop {
         dialog.add(prompt);
         dialog.setSize(390, 130);
         dialog.setLocationRelativeTo(owner);
-        dialog.addKeyListener(new java.awt.event.KeyAdapter() {
-            @Override public void keyPressed(KeyEvent event) {
-                if (event.getKeyCode() == KeyEvent.VK_ESCAPE) {
-                    dialog.dispose();
-                    return;
-                }
-                bindings.save(action, event.getKeyCode());
-                refresh();
+
+        java.awt.KeyEventDispatcher dispatcher = event -> {
+            if (event.getID() != KeyEvent.KEY_PRESSED) return false;
+            if (event.getKeyCode() == KeyEvent.VK_ESCAPE) {
                 dialog.dispose();
+                return true;
+            }
+            if (event.getKeyCode() == KeyEvent.VK_UNDEFINED) return true;
+            bindings.save(action, event.getKeyCode());
+            refresh();
+            dialog.dispose();
+            return true;
+        };
+        dialog.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override public void windowOpened(java.awt.event.WindowEvent event) {
+                KeyboardFocusManager.getCurrentKeyboardFocusManager()
+                        .addKeyEventDispatcher(dispatcher);
+            }
+            @Override public void windowClosed(java.awt.event.WindowEvent event) {
+                KeyboardFocusManager.getCurrentKeyboardFocusManager()
+                        .removeKeyEventDispatcher(dispatcher);
             }
         });
-        dialog.setFocusable(true);
         dialog.setVisible(true);
-        dialog.requestFocus();
     }
 
     private void refresh() {
         model.setRowCount(0);
         for (Map.Entry<String, Integer> entry : bindings.load().entrySet()) {
-            model.addRow(new Object[]{entry.getKey(), KeyEvent.getKeyText(entry.getValue())});
+            model.addRow(new Object[]{displayName(entry.getKey()),
+                    KeyEvent.getKeyText(entry.getValue())});
         }
+    }
+
+    private String displayName(String action) {
+        return switch (action) {
+            case "Forward" -> "Andar para frente";
+            case "Back" -> "Andar para trás";
+            case "Left" -> "Mover para esquerda";
+            case "Right" -> "Mover para direita";
+            case "Jump" -> "Pular";
+            case "Inventory" -> "Inventário";
+            default -> action;
+        };
     }
 }

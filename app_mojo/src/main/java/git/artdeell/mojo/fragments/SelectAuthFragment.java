@@ -47,7 +47,7 @@ public class SelectAuthFragment extends Fragment {
         mElyByButton.setOnClickListener(v -> launchAuthFragment(ElyByLoginFragment.class, ElyByLoginFragment.TAG));
 
         view.findViewById(R.id.button_import_offline_profile).setOnClickListener(v ->
-                importProfile.launch(new String[]{"application/json", "text/plain", "*/*"}));
+                importProfile.launch(new String[]{"application/json", "text/json", "text/plain"}));
         view.findViewById(R.id.button_export_offline_profile).setOnClickListener(v ->
                 exportProfile.launch("mobile-client-offline.json"));
     }

@@ -46,7 +46,7 @@
 				android:id="@+id/social_divider"
 				style="@style/LauncherFragment_Divider"
 				android:layout_marginVertical="@dimen/padding_large"
-				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintTop_toTopOf="@id/news_button"
 				app:layout_constraintStart_toStartOf="@id/center_guideline"
 				app:layout_constraintEnd_toEndOf="@id/center_guideline"
 				app:layout_constraintBottom_toBottomOf="@id/news_button"/>

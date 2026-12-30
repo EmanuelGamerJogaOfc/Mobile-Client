@@ -11,13 +11,13 @@
     <string name="login_online_username_hint">Username</string>
     <string name="login_online_login_label">Login</string>
     <string name="offline_profile_import">Add Mojo account / import offline profile</string>
-    <string name="offline_profile_export">Exportar todas as contas offline</string>
-    <string name="offline_profile_imported">Perfil offline de %1$s importado!</string>
-    <string name="offline_profiles_imported">%1$d conta(s) offline importada(s)!</string>
-    <string name="offline_profiles_exported">%1$d conta(s) offline exportada(s)!</string>
-    <string name="offline_profile_exported">Arquivo do perfil offline salvo!</string>
-    <string name="offline_profile_import_error">Não foi possível importar: %1$s</string>
-    <string name="offline_profile_export_error">Não foi possível exportar: %1$s</string>
+    <string name="offline_profile_export">Export all offline accounts</string>
+    <string name="offline_profile_imported">Offline profile for %1$s imported!</string>
+    <string name="offline_profiles_imported">%1$d offline account(s) imported!</string>
+    <string name="offline_profiles_exported">%1$d offline account(s) exported!</string>
+    <string name="offline_profile_exported">Offline profile file saved!</string>
+    <string name="offline_profile_import_error">Could not import: %1$s</string>
+    <string name="offline_profile_export_error">Could not export: %1$s</string>
 
     <!-- Hint -->
     <string name="hint_control_mapping">Touch the cogwheel icon to open the context menu ⚙\nTap a button to customize: edit, resize, remove, or change its keybinds.</string>
@@ -576,9 +576,9 @@
     <string name="clean_partfiles_wait">Clearing download cache…</string>
     <string name="warn_auth_type_missing">%s is not available, using local account</string>
 
-    <string name="about_client_title">Sobre o client</string>
-    <string name="about_client_message">O Mobile Client foi feito pensando no seu aparelho!\nEle é 100% código aberto.\n\nFeito com Claude e ChatGPT\nDono: EmanuelGamerJogaOfc no GitHub.</string>
-    <string name="about_client_github">Abrir GitHub</string>
+    <string name="about_client_title">About Mobile Client</string>
+    <string name="about_client_message">Mobile Client is designed with your device in mind!\nIt is fully open source.\n\nMade with Claude and ChatGPT\nOwner: EmanuelGamerJogaOfc on GitHub.</string>
+    <string name="about_client_github">Open GitHub</string>
     <string name="local_login_invalid_username_inline">Invalid username. Use 3–16 letters, numbers, or underscores.</string>
     <string name="mobile_client_ask_button">Ask about Mobile Client</string>
     <string name="mobile_client_support_url">https://discord.gg/cj2wJyNMK</string>

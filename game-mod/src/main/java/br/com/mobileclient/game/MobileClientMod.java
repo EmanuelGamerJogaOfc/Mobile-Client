@@ -30,6 +30,7 @@ public final class MobileClientMod implements ClientModInitializer {
     static boolean showCoordinates = true;
     static boolean showKeys = true;
     static boolean showPing = true;
+    static String hudPosition = "top_left";
     private static boolean previousLeftDown;
     private static KeyBinding openMenuKey;
     private static final Path CONFIG = FabricLoader.getInstance()
@@ -67,6 +68,8 @@ public final class MobileClientMod implements ClientModInitializer {
                 showCoordinates = Boolean.parseBoolean(properties.getProperty("coordinates", "true"));
                 showKeys = Boolean.parseBoolean(properties.getProperty("keys", "true"));
                 showPing = Boolean.parseBoolean(properties.getProperty("ping", "true"));
+                String position = properties.getProperty("position", "top_left");
+                hudPosition = isValidPosition(position) ? position : "top_left";
             } catch (IOException ignored) {
                 // Defaults remain enabled if the configuration cannot be read.
             }
@@ -81,6 +84,7 @@ public final class MobileClientMod implements ClientModInitializer {
         properties.setProperty("coordinates", Boolean.toString(showCoordinates));
         properties.setProperty("keys", Boolean.toString(showKeys));
         properties.setProperty("ping", Boolean.toString(showPing));
+        properties.setProperty("position", hudPosition);
         Path temporary = CONFIG.resolveSibling(CONFIG.getFileName() + ".tmp");
         try {
             Files.createDirectories(CONFIG.getParent());
@@ -102,6 +106,26 @@ public final class MobileClientMod implements ClientModInitializer {
                 // A leftover temporary file is harmless and will be replaced next save.
             }
         }
+    }
+
+    static void cycleHudPosition() {
+        hudPosition = switch (hudPosition) {
+            case "top_left" -> "top_right";
+            case "top_right" -> "bottom_right";
+            case "bottom_right" -> "bottom_left";
+            default -> "top_left";
+        };
+        saveConfig();
+    }
+
+    static Text hudPositionText() {
+        return Text.translatable("screen.mobileclient.hud.position.value",
+                Text.translatable("screen.mobileclient.hud.position." + hudPosition));
+    }
+
+    private static boolean isValidPosition(String position) {
+        return position.equals("top_left") || position.equals("top_right")
+                || position.equals("bottom_left") || position.equals("bottom_right");
     }
 
     private static void trackClicks(MinecraftClient client) {
@@ -131,44 +155,41 @@ public final class MobileClientMod implements ClientModInitializer {
                                   net.minecraft.client.gui.DrawContext context) {
         if (!hudEnabled || client.player == null || client.world == null) return;
 
-        int x = 8;
-        int y = 8;
-        int line = 12;
-        int white = 0xFFFFFF;
-        context.drawTextWithShadow(client.textRenderer, Text.literal("MOBILE CLIENT"),
-                x, y, 0x65B5FF);
-        y += line;
-
-        if (showFps) {
-            context.drawTextWithShadow(client.textRenderer,
-                    Text.translatable("hud.mobileclient.fps", client.getCurrentFps()), x, y, white);
-            y += line;
-        }
-        if (showCps) {
-            context.drawTextWithShadow(client.textRenderer,
-                    Text.translatable("hud.mobileclient.cps_approx", LEFT_CLICKS.size()), x, y, white);
-            y += line;
-        }
-        if (showCoordinates) {
-            context.drawTextWithShadow(client.textRenderer,
-                    Text.translatable("hud.mobileclient.coordinates",
-                            String.format(java.util.Locale.ROOT, "%.1f", client.player.getX()),
-                            String.format(java.util.Locale.ROOT, "%.1f", client.player.getY()),
-                            String.format(java.util.Locale.ROOT, "%.1f", client.player.getZ())),
-                    x, y, white);
-            y += line;
-        }
-        if (showKeys) {
-            context.drawTextWithShadow(client.textRenderer,
-                    Text.translatable("hud.mobileclient.keys", pressedKeys(client)), x, y, white);
-            y += line;
-        }
+        java.util.List<Text> lines = new java.util.ArrayList<>();
+        lines.add(Text.literal("MOBILE CLIENT"));
+        if (showFps) lines.add(Text.translatable(
+                "hud.mobileclient.fps", client.getCurrentFps()));
+        if (showCps) lines.add(Text.translatable(
+                "hud.mobileclient.cps_approx", LEFT_CLICKS.size()));
+        if (showCoordinates) lines.add(Text.translatable(
+                "hud.mobileclient.coordinates",
+                String.format(java.util.Locale.ROOT, "%.1f", client.player.getX()),
+                String.format(java.util.Locale.ROOT, "%.1f", client.player.getY()),
+                String.format(java.util.Locale.ROOT, "%.1f", client.player.getZ())));
+        if (showKeys) lines.add(Text.translatable(
+                "hud.mobileclient.keys", pressedKeys(client)));
         if (showPing && client.getNetworkHandler() != null) {
             var entry = client.getNetworkHandler().getPlayerListEntry(client.player.getUuid());
             if (entry != null) {
-                context.drawTextWithShadow(client.textRenderer,
-                        Text.translatable("hud.mobileclient.ping", entry.getLatency()), x, y, white);
+                lines.add(Text.translatable("hud.mobileclient.ping", entry.getLatency()));
             }
+        }
+
+        int margin = 8;
+        int lineHeight = 12;
+        int maxWidth = 0;
+        for (Text line : lines) {
+            maxWidth = Math.max(maxWidth, client.textRenderer.getWidth(line));
+        }
+        boolean right = hudPosition.endsWith("right");
+        boolean bottom = hudPosition.startsWith("bottom");
+        int x = right ? client.getWindow().getScaledWidth() - margin - maxWidth : margin;
+        int y = bottom
+                ? client.getWindow().getScaledHeight() - margin - lines.size() * lineHeight
+                : margin;
+        for (int i = 0; i < lines.size(); i++) {
+            context.drawTextWithShadow(client.textRenderer, lines.get(i), x, y + i * lineHeight,
+                    i == 0 ? 0x65B5FF : 0xFFFFFF);
         }
     }
 

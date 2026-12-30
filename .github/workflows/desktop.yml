@@ -10,13 +10,9 @@ on:
   workflow_dispatch:
 
 jobs:
-  compile:
-    name: Compile desktop on ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+  windows-package:
+    name: Windows package
+    runs-on: windows-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,16 +21,72 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Compile desktop sources
-        shell: bash
+      - name: Compile and package Windows app image
+        shell: pwsh
         run: |
-          mkdir -p build/desktop-classes
+          New-Item -ItemType Directory -Force build/desktop-classes, dist | Out-Null
+          Get-ChildItem desktop/src/main/java -Recurse -Filter *.java | ForEach-Object { $_.FullName } | Set-Content desktop-sources.txt
+          javac --release 17 -encoding UTF-8 -d build/desktop-classes @desktop-sources.txt
+          jar --create --file build/mobile-client-desktop.jar --main-class com.mobileclient.desktop.MobileClientDesktop -C build/desktop-classes .
+          jpackage --type app-image --name "Mobile Client" --input build --main-jar mobile-client-desktop.jar --main-class com.mobileclient.desktop.MobileClientDesktop --dest dist
+          Compress-Archive -Path "dist/Mobile Client" -DestinationPath "dist/Mobile-Client-Windows.zip"
+      - name: Upload Windows package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mobile-Client-Windows-preview
+          path: dist/Mobile-Client-Windows.zip
+          if-no-files-found: error
+
+  macos-package:
+    name: macOS package
+    needs: windows-package
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile and package macOS app image
+        run: |
+          mkdir -p build/desktop-classes dist
           find desktop/src/main/java -name '*.java' > desktop-sources.txt
           javac --release 17 -encoding UTF-8 -d build/desktop-classes @desktop-sources.txt
           jar --create --file build/mobile-client-desktop.jar --main-class com.mobileclient.desktop.MobileClientDesktop -C build/desktop-classes .
-      - name: Upload desktop JAR
+          jpackage --type app-image --name "Mobile Client" --input build --main-jar mobile-client-desktop.jar --main-class com.mobileclient.desktop.MobileClientDesktop --dest dist
+          ditto -c -k --sequesterRsrc --keepParent "dist/Mobile Client.app" "dist/Mobile-Client-macOS.zip"
+      - name: Upload macOS package
         uses: actions/upload-artifact@v4
         with:
-          name: mobile-client-desktop-${{ runner.os }}
-          path: build/mobile-client-desktop.jar
+          name: Mobile-Client-macOS-preview
+          path: dist/Mobile-Client-macOS.zip
+          if-no-files-found: error
+
+  linux-package:
+    name: Linux package
+    needs: macos-package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile and package Linux app image
+        run: |
+          mkdir -p build/desktop-classes dist
+          find desktop/src/main/java -name '*.java' > desktop-sources.txt
+          javac --release 17 -encoding UTF-8 -d build/desktop-classes @desktop-sources.txt
+          jar --create --file build/mobile-client-desktop.jar --main-class com.mobileclient.desktop.MobileClientDesktop -C build/desktop-classes .
+          jpackage --type app-image --name "Mobile Client" --input build --main-jar mobile-client-desktop.jar --main-class com.mobileclient.desktop.MobileClientDesktop --dest dist
+          tar -czf dist/Mobile-Client-Linux.tar.gz -C dist "Mobile Client"
+      - name: Upload Linux package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mobile-Client-Linux-preview
+          path: dist/Mobile-Client-Linux.tar.gz
           if-no-files-found: error

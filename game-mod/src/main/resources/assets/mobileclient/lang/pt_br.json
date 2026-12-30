@@ -13,5 +13,10 @@
   "hud.mobileclient.cps_approx": "CPS (aprox.): %s",
   "hud.mobileclient.coordinates": "XYZ: %s / %s / %s",
   "hud.mobileclient.keys": "Teclas: %s",
-  "hud.mobileclient.ping": "Ping: %s ms"
+  "hud.mobileclient.ping": "Ping: %s ms",
+  "screen.mobileclient.hud.position.value": "Posição do HUD: %s",
+  "screen.mobileclient.hud.position.top_left": "Superior esquerda",
+  "screen.mobileclient.hud.position.top_right": "Superior direita",
+  "screen.mobileclient.hud.position.bottom_left": "Inferior esquerda",
+  "screen.mobileclient.hud.position.bottom_right": "Inferior direita"
 }

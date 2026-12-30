@@ -19,6 +19,8 @@
             android:id="@+id/button_microsoft_authentication"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingVertical="8dp"
             android:text="@string/auth_select_microsoft"
             android:textSize="@dimen/_12ssp"
             android:layout_marginHorizontal="@dimen/_25sdp"
@@ -29,6 +31,8 @@
             android:id="@+id/button_elyby_authentication"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingVertical="8dp"
             android:text="@string/auth_select_elyby"
             android:textSize="@dimen/_12ssp"
             android:layout_marginHorizontal="@dimen/_25sdp"
@@ -39,6 +43,8 @@
             android:id="@+id/button_local_authentication"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingVertical="8dp"
             android:text="@string/auth_select_local"
             android:textSize="@dimen/_12ssp"
             android:layout_marginHorizontal="@dimen/_25sdp"
@@ -49,6 +55,8 @@
             android:id="@+id/button_import_offline_profile"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingVertical="8dp"
             android:text="@string/offline_profile_import"
             android:textSize="@dimen/_11ssp"
             android:layout_marginHorizontal="@dimen/_25sdp"
@@ -59,11 +67,26 @@
             android:id="@+id/button_export_offline_profile"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingVertical="8dp"
             android:text="@string/offline_profile_export"
             android:textSize="@dimen/_11ssp"
             android:layout_marginHorizontal="@dimen/_25sdp"
             android:layout_marginTop="@dimen/_12sdp"
             app:layout_constraintTop_toBottomOf="@+id/button_import_offline_profile" />
+
+        <TextView
+            android:id="@+id/offline_profile_help"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:gravity="center"
+            android:text="@string/offline_profile_help"
+            android:textSize="@dimen/_9ssp"
+            app:layout_constraintTop_toBottomOf="@id/button_export_offline_profile"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </FrameLayout>

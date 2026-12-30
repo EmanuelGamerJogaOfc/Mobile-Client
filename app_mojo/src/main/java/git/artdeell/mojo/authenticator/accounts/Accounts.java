@@ -120,54 +120,103 @@ public class Accounts {
 		boolean ignored = account.mSaveLocation.delete();
 	}
 
-    /** Exports only a local username; no Microsoft tokens or credentials are included. */
-    public static void exportLocalProfile(Account account, OutputStream output) throws IOException {
-        if(account == null || !account.isLocal() || account.authType != AuthType.LOCAL) {
-            throw new IOException("Select a local profile before exporting.");
+    /**
+     * Exports every local/offline account. Authentication tokens are deliberately
+     * excluded; offline profiles are recreated with local-only credentials.
+     */
+    public static int exportLocalProfiles(OutputStream output) throws IOException {
+        Accounts loaded = load();
+        org.json.JSONArray profiles = new org.json.JSONArray();
+        for(Account account : loaded.accounts) {
+            if(account == null || !account.isLocal() || account.authType != AuthType.LOCAL) continue;
+            try {
+                JSONObject profile = new JSONObject();
+                profile.put("username", account.username);
+                profile.put("profileId", account.profileId);
+                if(account.xuid != null) profile.put("xuid", account.xuid);
+                profile.put("expiresAt", account.expiresAt);
+                profiles.put(profile);
+            } catch (JSONException e) {
+                throw new IOException("Could not read an offline profile.", e);
+            }
         }
+        if(profiles.length() == 0) throw new IOException("No offline accounts were found.");
         try {
-            JSONObject profile = new JSONObject();
-            profile.put("format", "mobile-client-offline");
-            profile.put("version", 1);
-            profile.put("username", account.username);
-            output.write(profile.toString(2).getBytes(StandardCharsets.UTF_8));
+            JSONObject backup = new JSONObject();
+            backup.put("format", "mobile-client-offline-accounts");
+            backup.put("version", 2);
+            backup.put("accounts", profiles);
+            output.write(backup.toString(2).getBytes(StandardCharsets.UTF_8));
             output.flush();
+            return profiles.length();
         } catch (JSONException e) {
-            throw new IOException("Could not create the offline profile file.", e);
+            throw new IOException("Could not create the offline accounts backup.", e);
         }
     }
 
-    /** Imports a portable local username profile and selects it in this launcher. */
-    public static Account importLocalProfile(InputStream input) throws IOException {
+    /**
+     * Imports a v2 multi-account backup or a v1 single-account backup.
+     * Only local profiles are accepted; Microsoft/Ely.by credentials are never imported.
+     */
+    public static int importLocalProfiles(InputStream input) throws IOException {
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
         byte[] data = new byte[4096];
         int count;
-        while((count = input.read(data)) != -1) buffer.write(data, 0, count);
+        while((count = input.read(data)) != -1) {
+            if(buffer.size() + count > 1024 * 1024) {
+                throw new IOException("The account backup is too large.");
+            }
+            buffer.write(data, 0, count);
+        }
         try {
-            JSONObject profile = new JSONObject(new String(buffer.toByteArray(), StandardCharsets.UTF_8));
-            if(!"mobile-client-offline".equals(profile.optString("format"))
-                    || profile.optInt("version", -1) != 1) {
-                throw new IOException("This is not a Mobile Client offline profile.");
+            JSONObject backup = new JSONObject(new String(buffer.toByteArray(), StandardCharsets.UTF_8));
+            String format = backup.optString("format", "");
+            int version = backup.optInt("version", -1);
+            org.json.JSONArray profiles;
+            if("mobile-client-offline-accounts".equals(format) && version == 2) {
+                profiles = backup.optJSONArray("accounts");
+            } else if("mobile-client-offline".equals(format) && version == 1) {
+                profiles = new org.json.JSONArray();
+                JSONObject legacy = new JSONObject();
+                legacy.put("username", backup.optString("username", ""));
+                profiles.put(legacy);
+            } else {
+                throw new IOException("This is not a supported offline accounts backup.");
             }
-            String username = profile.optString("username", "");
-            if(!username.matches("^[a-zA-Z0-9_]{3,16}$")) {
-                throw new IOException("The username in this file is invalid.");
+            if(profiles == null || profiles.length() == 0 || profiles.length() > 100) {
+                throw new IOException("The backup has no accounts or contains too many accounts.");
             }
-            Account account = create(new Setter() {
-                @Override
-                public void writeAccount(Account newAccount) {
-                    newAccount.username = username;
-                    newAccount.accessToken = "0";
-                    newAccount.refreshToken = "0";
-                    newAccount.profileId = "00000000-0000-0000-0000-000000000000";
-                    newAccount.authType = AuthType.LOCAL;
-                    newAccount.isMicrosoft = false;
-                }
-            });
-            setCurrent(account);
-            return account;
+
+            int imported = 0;
+            Account lastImported = null;
+            for(int i = 0; i < profiles.length(); i++) {
+                JSONObject profile = profiles.optJSONObject(i);
+                if(profile == null) continue;
+                String username = profile.optString("username", "");
+                if(!username.matches("^[a-zA-Z0-9_]{3,16}$")) continue;
+                final String savedProfileId = profile.optString("profileId", "00000000-0000-0000-0000-000000000000");
+                final String savedXuid = profile.has("xuid") && !profile.isNull("xuid") ? profile.optString("xuid", null) : null;
+                final long savedExpiresAt = profile.optLong("expiresAt", 0L);
+                lastImported = create(new Setter() {
+                    @Override
+                    public void writeAccount(Account newAccount) {
+                        newAccount.username = username;
+                        newAccount.accessToken = "0";
+                        newAccount.refreshToken = "0";
+                        newAccount.profileId = savedProfileId;
+                        newAccount.xuid = savedXuid;
+                        newAccount.expiresAt = savedExpiresAt;
+                        newAccount.authType = AuthType.LOCAL;
+                        newAccount.isMicrosoft = false;
+                    }
+                });
+                imported++;
+            }
+            if(imported == 0) throw new IOException("No valid offline accounts were found in this backup.");
+            setCurrent(lastImported);
+            return imported;
         } catch (JSONException e) {
-            throw new IOException("The offline profile file is damaged.", e);
+            throw new IOException("The offline accounts backup is damaged.", e);
         }
     }
 

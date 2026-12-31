@@ -75,6 +75,7 @@ public class MainMenuFragment extends Fragment {
             if (mPlayButton.isEnabled()) {
                 mPlayButton.setEnabled(false);
                 ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true);
+                mPlayButton.postDelayed(() -> mPlayButton.setEnabled(true), 1500);
             }
         });
 

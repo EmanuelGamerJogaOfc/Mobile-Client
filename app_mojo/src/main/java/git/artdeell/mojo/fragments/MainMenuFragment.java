@@ -38,6 +38,7 @@ public class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
 
     private mcVersionSpinner mVersionSpinner;
+    private Button mPlayButton;
 
     private final ActivityResultLauncher<Object> mModInstallerLauncher =
             registerForActivityResult(new OpenDocumentWithExtension("jar"), (data)->{
@@ -61,7 +62,7 @@ public class MainMenuFragment extends Fragment {
         Button mAppearanceButton = view.findViewById(R.id.skin_cape_studio_button);
 
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
-        Button mPlayButton = view.findViewById(R.id.play_button);
+        mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
@@ -70,7 +71,12 @@ public class MainMenuFragment extends Fragment {
         mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation());
         mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
 
-        mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
+        mPlayButton.setOnClickListener(v -> {
+            if (mPlayButton.isEnabled()) {
+                mPlayButton.setEnabled(false);
+                ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true);
+            }
+        });
 
         mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
 
@@ -114,6 +120,7 @@ public class MainMenuFragment extends Fragment {
     public void onResume() {
         super.onResume();
         ExtraCore.setValue(ExtraConstants.REFRESH_ACCOUNT_SPINNER, true);
+        if (mPlayButton != null) mPlayButton.setEnabled(true);
     }
 
     private void runInstallerWithConfirmation() {

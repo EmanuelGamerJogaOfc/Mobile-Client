@@ -601,4 +601,5 @@
     <string name="skin_cape_show_cape">Preview saved cape</string>
     <string name="account_load_error">Could not load the saved accounts. Please reopen the account list.</string>
     <string name="account_remove_title">Remove account %1$s?</string>
+    <string name="account_delete_accessibility">Delete account %1$s</string>
 </resources>

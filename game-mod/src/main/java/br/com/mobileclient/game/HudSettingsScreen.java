@@ -16,9 +16,9 @@ public final class HudSettingsScreen extends Screen {
     @Override
     protected void init() {
         int buttonWidth = Math.min(230, Math.max(100, width - 16));
-        int buttonHeight = Math.max(14, Math.min(20, (height - 62) / 10));
-        int gap = Math.max(1, Math.min(5, (height - 58 - buttonHeight * 11) / 10));
-        int contentHeight = buttonHeight * 11 + gap * 10;
+        int buttonHeight = Math.max(12, Math.min(20, (height - 62) / 14));
+        int gap = Math.max(1, Math.min(4, (height - 58 - buttonHeight * 15) / 14));
+        int contentHeight = buttonHeight * 15 + gap * 14;
         int x = (width - buttonWidth) / 2;
         int y = Math.max(28, (height - contentHeight) / 2);
 

@@ -17,6 +17,14 @@ pluginManagement {
     }
 }
 
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        maven("https://repo.maven.apache.org/maven2/")
+        maven("https://maven.minecraftforge.net/")
+    }
+}
+
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "0.6.0"
 }

@@ -1,41 +1,28 @@
 # Mobile Client — mod dentro do Minecraft
 
-Primeiro módulo de recursos dentro do jogo, separado do aplicativo launcher.
+## Versão completa — alvo atual
+- Minecraft Java **1.21.11** (primeiro alvo desta linha).
+- Fabric Loader 0.18.1 ou compatível.
+- Fabric API 0.141.7+1.21.11.
+- Java 21.
+- Fabric Loom 1.14.0.
 
-## Alvo inicial
-- Minecraft Java 1.21.1
-- Fabric Loader 0.16.x ou superior compatível
-- Fabric API 0.116.17+1.21.1
-- Java 21
+O projeto será portado separadamente para cada versão posterior do Minecraft. A compatibilidade com 26.1 ou superior ainda não está incluída neste JAR: essa linha usa mudanças de mapeamento e exige recompilação/portagem.
 
-## HUD implementado nesta etapa
-- Nome Mobile Client no HUD.
-- FPS.
-- CPS aproximado (cliques esquerdo detectados por atualização do cliente).
-- Coordenadas XYZ.
-- Teclas WASD, espaço e shift pressionadas.
-- Ping quando o jogador está conectado a um servidor.
-- Tecla Right Shift para abrir o menu de configurações do HUD.
-- Posição do HUD selecionável entre os quatro cantos da tela, salva em `config/mobileclient.properties`.
-- Escala do HUD ajustável entre 75%, 100%, 125% e 150%, também salva na configuração.
+## Recursos
+- HUD com FPS, CPS aproximado, coordenadas, teclas e ping.
+- Editor de posição do HUD com arrastar e soltar.
+- Configurações persistentes.
+- Seleção local de chapéu, item nas costas e acessório, renderizados no jogador local.
 
-O HUD é local: cada jogador que quiser vê-lo precisa instalar o mod. O menu permite ativar/desativar o HUD, FPS, CPS, coordenadas, teclas e ping, além de ajustar posição e escala; as escolhas são salvas em `config/mobileclient.properties`. O CPS é uma estimativa por polling e pode não registrar todos os cliques em situações de FPS baixo. A contagem usa tempo monotônico e é zerada quando a janela do jogo perde o foco, evitando que cliques feitos fora do Minecraft entrem na medição.
+Os cosméticos atuais são acessórios visuais baseados em itens do jogo, não modelos 3D personalizados. Eles aparecem localmente; para outros jogadores verem, será necessário protocolo e suporte de servidor.
 
 ## Compilar
-
 Na raiz do repositório:
-
 ```sh
 ./gradlew -p game-mod build
 ```
+O JAR fica em `game-mod/build/libs/`.
 
-No Windows PowerShell:
-
-```powershell
-.\gradlew.bat -p game-mod build
-```
-
-O JAR remapeado é gerado em `game-mod/build/libs/`.
-
-## Ainda não implementado
-Cosméticos 3D, editor visual de HUD com arrastar e soltar, integração com servidor Nexus MC, logo/nick sincronizados para outros jogadores e suporte a Forge. Esses recursos exigem etapas adicionais e, para exibição compartilhada, suporte explícito do servidor.
+## Versão Lite
+A versão Lite será um módulo separado, sem renderizador de cosméticos e com HUD reduzido. O intervalo 1.8–1.21.10 exige builds específicos: versões antigas usam APIs/Java e carregadores diferentes. Não existe um único JAR Fabric compatível com toda essa faixa. A matriz de versões será adicionada e testada por grupos, sem anunciar compatibilidade antes da compilação.

@@ -112,7 +112,8 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
         preview = new ImageView(this);
         preview.setAdjustViewBounds(true);
         preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        int previewHeight = (int) (180 * getResources().getDisplayMetrics().density + 0.5f);\n        LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, previewHeight);
+        int previewHeight = (int) (180 * getResources().getDisplayMetrics().density + 0.5f);
+        LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, previewHeight);
         imageParams.setMargins(0, 12, 0, 12);
         root.addView(preview, imageParams);
         Button skin = new Button(this);

@@ -18,6 +18,7 @@
     <string name="offline_profile_exported">Offline profile file saved!</string>
     <string name="offline_profile_import_error">Could not import: %1$s</string>
     <string name="offline_profile_export_error">Could not export: %1$s</string>
+    <string name="offline_profile_unknown_error">Android did not provide error details.</string>
 
     <!-- Hint -->
     <string name="hint_control_mapping">Touch the cogwheel icon to open the context menu ⚙\nTap a button to customize: edit, resize, remove, or change its keybinds.</string>

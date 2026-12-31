@@ -11,6 +11,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -37,7 +38,7 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
         {"Asas angelicais", "Asas sombrias", "Asas de fogo", "Asas de gelo", "Asas mecânicas", "Asas de cristal", "Asas solares", "Asas lunares", "Asas espectrais", "Asas pixel", "Asas de néon", "Asas da natureza", "Asas cósmicas", "Asas douradas", "Asas comemorativas"},
         {"Coroa real", "Boné urbano", "Capuz", "Chapéu de mago", "Capacete espacial", "Orelhas de gato", "Chifres", "Tiara", "Cartola", "Capacete medieval", "Gorro", "Máscara superior", "Halo", "Chapéu pixel", "Chapéu comemorativo"},
         {"Óculos", "Cachecol", "Mochila", "Fone gamer", "Máscara", "Colar", "Ombreira", "Broche", "Rádio", "Mini mascote", "Luvas", "Cinto", "Emblema MC", "Acessório cósmico", "Acessório comemorativo"},
-        {"Partículas azuis", "Partículas vermelhas", "Partículas verdes", "Partículas douradas", "Partículas roxas", "Estrelas", "Corações", "Neve", "Chamas", " bolhas", "Folhas", "Faíscas", "Portal", "Arco-íris", "Partículas comemorativas"}
+        {"Partículas azuis", "Partículas vermelhas", "Partículas verdes", "Partículas douradas", "Partículas roxas", "Estrelas", "Corações", "Neve", "Chamas", "Bolhas", "Folhas", "Faíscas", "Portal", "Arco-íris", "Partículas comemorativas"}
     };
 
     @Override protected void onCreate(Bundle state) {
@@ -111,7 +112,7 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
         preview = new ImageView(this);
         preview.setAdjustViewBounds(true);
         preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        int previewHeight = (int) (180 * getResources().getDisplayMetrics().density + 0.5f);\n        LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, previewHeight);
         imageParams.setMargins(0, 12, 0, 12);
         root.addView(preview, imageParams);
         Button skin = new Button(this);
@@ -135,7 +136,7 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
         note.setTextColor(Color.LTGRAY);
         note.setPadding(0, 8, 0, 0);
         root.addView(note);
-        setContentView(root);
+        ScrollView scroll = new ScrollView(this);\n        scroll.setFillViewport(true);\n        scroll.setVerticalScrollBarEnabled(true);\n        scroll.addView(root, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));\n        setContentView(scroll);
         loadSaved("skin.png");
         updateCosmeticStatus();
     }

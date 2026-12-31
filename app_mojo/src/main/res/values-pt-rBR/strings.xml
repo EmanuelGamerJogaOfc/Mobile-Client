@@ -399,4 +399,10 @@
     <string name="account_load_error">Não foi possível carregar as contas salvas. Abra novamente a lista de contas.</string>
     <string name="account_remove_title">Remover a conta %1$s?</string>
     <string name="account_delete_accessibility">Excluir conta %1$s</string>
+    <string name="cosmetic_catalog_title">Coleção de cosméticos</string>
+    <string name="cosmetic_save_selection">Salvar seleção</string>
+    <string name="cosmetic_saved">Seleção de cosmético salva neste aparelho.</string>
+    <string name="cosmetic_selected_status">Selecionado: %1$s\nSalvo nesta categoria: %2$s</string>
+    <string name="cosmetic_none_saved">Nenhum</string>
+    <string name="cosmetic_catalog_note">A coleção tem 15 opções locais por categoria. As escolhas ficam salvas apenas neste aparelho; a renderização 3D e a aplicação dentro do Minecraft ainda dependem de um mod/servidor compatível e não estão implementadas.</string>
 </resources>

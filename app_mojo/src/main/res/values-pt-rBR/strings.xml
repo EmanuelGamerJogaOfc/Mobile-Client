@@ -385,4 +385,14 @@
     <string name="skin_cape_note">As imagens ficam salvas neste aparelho. Aplicar no Minecraft e o editor 3D ainda estão em desenvolvimento.</string>
     <string name="skin_cape_show_skin">Ver skin salva</string>
     <string name="skin_cape_show_cape">Ver capa salva</string>
+    <string name="about_client_title">Sobre o Mobile Client</string>
+    <string name="about_client_message">O Mobile Client é um launcher de Minecraft Java para Android. Projeto de código aberto.\nResponsável: EmanuelGamerJogaOfc no GitHub.</string>
+    <string name="about_client_github">Abrir GitHub</string>
+    <string name="offline_profile_export">Exportar todas as contas offline</string>
+    <string name="offline_profile_imported">Perfil offline de %1$s importado!</string>
+    <string name="offline_profiles_imported">%1$d conta(s) offline importada(s)!</string>
+    <string name="offline_profiles_exported">%1$d conta(s) offline exportada(s)!</string>
+    <string name="offline_profile_exported">Arquivo de perfil salvo!</string>
+    <string name="offline_profile_import_error">Não foi possível importar: %1$s</string>
+    <string name="offline_profile_export_error">Não foi possível exportar: %1$s</string>
 </resources>

@@ -43,6 +43,7 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (state != null) selectingSkin = state.getBoolean("selectingSkin");
         imagePicker = registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
             if (uri != null) importImage(uri, selectingSkin);
         });
@@ -142,6 +143,11 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
         updateCosmeticStatus();
     }
 
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putBoolean("selectingSkin", selectingSkin);
+    }
+
     private void updateCosmeticStatus() {
         if (cosmeticStatus == null || categoryPicker == null || cosmeticPicker == null) return;
         int category = categoryPicker.getSelectedItemPosition();
@@ -152,7 +158,16 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
     }
 
     private void importImage(Uri uri, boolean skin) {
-        try (InputStream in = getContentResolver().openInputStream(uri)) {
+        try (InputStream boundsStream = getContentResolver().openInputStream(uri);
+             InputStream in = getContentResolver().openInputStream(uri)) {
+            if (boundsStream == null || in == null) throw new IllegalArgumentException();
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            BitmapFactory.decodeStream(boundsStream, null, bounds);
+            if (bounds.outWidth > 64 || bounds.outHeight > 64) {
+                Toast.makeText(this, skin ? R.string.skin_cape_invalid_skin : R.string.skin_cape_invalid_cape, Toast.LENGTH_LONG).show();
+                return;
+            }
             Bitmap bitmap = BitmapFactory.decodeStream(in);
             if (bitmap == null) throw new IllegalArgumentException();
             boolean valid = skin
@@ -170,10 +185,25 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
             try (FileOutputStream out = new FileOutputStream(target)) {
                 if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) throw new IllegalStateException();
             }
+            if (!skin) copyCapeToGame(bitmap);
             preview.setImageBitmap(bitmap);
             status.setText(getString(R.string.skin_cape_saved, name));
         } catch (Exception e) {
             Toast.makeText(this, R.string.skin_cape_not_selected, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** Copies an imported cape to the selected Minecraft instance for the 1.8.9 cape mod. */
+    private void copyCapeToGame(Bitmap bitmap) throws java.io.IOException {
+        git.artdeell.mojo.instances.Instance instance =
+                git.artdeell.mojo.instances.Instances.loadSelectedInstance();
+        if (instance == null) return;
+        File dir = new File(instance.getGameDirectory(), "mobileclient");
+        if (!dir.exists() && !dir.mkdirs()) throw new java.io.IOException("Could not create cape folder");
+        try (FileOutputStream out = new FileOutputStream(new File(dir, "cape.png"))) {
+            if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) {
+                throw new java.io.IOException("Could not save cape");
+            }
         }
     }
 

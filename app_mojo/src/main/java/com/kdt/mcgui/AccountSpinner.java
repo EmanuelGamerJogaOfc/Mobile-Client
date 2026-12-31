@@ -324,6 +324,9 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
 
 
             Account account = Objects.requireNonNull(getItem(position));
+            if (isDropDown) {
+                deleteButton.setContentDescription(getContext().getString(R.string.account_delete_accessibility, account.username));
+            }
 
             int authTypeResource = account.authType.iconResource;
 

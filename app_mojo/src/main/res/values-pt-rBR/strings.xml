@@ -398,4 +398,5 @@
     <string name="offline_profile_unknown_error">O Android não forneceu detalhes do erro.</string>
     <string name="account_load_error">Não foi possível carregar as contas salvas. Abra novamente a lista de contas.</string>
     <string name="account_remove_title">Remover a conta %1$s?</string>
+    <string name="account_delete_accessibility">Excluir conta %1$s</string>
 </resources>

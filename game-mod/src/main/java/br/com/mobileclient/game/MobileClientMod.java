@@ -4,6 +4,8 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.minecraft.client.render.entity.PlayerEntityRenderer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
@@ -34,6 +36,10 @@ public final class MobileClientMod implements ClientModInitializer {
     static float hudScale = 1.0f;
     static float hudX = 0.02f;
     static float hudY = 0.02f;
+    static boolean cosmeticsEnabled = true;
+    static int cosmeticHat = 0;
+    static int cosmeticBack = 0;
+    static int cosmeticAccessory = 0;
     private static boolean previousLeftDown;
     private static KeyBinding openMenuKey;
     private static final Path CONFIG = FabricLoader.getInstance()
@@ -98,6 +104,10 @@ public final class MobileClientMod implements ClientModInitializer {
         properties.setProperty("scale", Float.toString(hudScale));
         properties.setProperty("hud_x", Float.toString(hudX));
         properties.setProperty("hud_y", Float.toString(hudY));
+        properties.setProperty("cosmetics", Boolean.toString(cosmeticsEnabled));
+        properties.setProperty("cosmetic_hat", Integer.toString(cosmeticHat));
+        properties.setProperty("cosmetic_back", Integer.toString(cosmeticBack));
+        properties.setProperty("cosmetic_accessory", Integer.toString(cosmeticAccessory));
         Path temporary = CONFIG.resolveSibling(CONFIG.getFileName() + ".tmp");
         try {
             Files.createDirectories(CONFIG.getParent());
@@ -155,6 +165,30 @@ public final class MobileClientMod implements ClientModInitializer {
     static Text hudScaleText() {
         return Text.translatable("screen.mobileclient.hud.scale.value",
                 String.format(java.util.Locale.ROOT, "%.0f%%", hudScale * 100.0f));
+    }
+
+    private static int clampCosmetic(String value) {
+        try { return Math.max(0, Math.min(4, Integer.parseInt(value))); }
+        catch (NumberFormatException ignored) { return 0; }
+    }
+
+    static void cycleCosmetic(String category) {
+        switch (category) {
+            case "hat" -> cosmeticHat = (cosmeticHat + 1) % 5;
+            case "back" -> cosmeticBack = (cosmeticBack + 1) % 5;
+            case "accessory" -> cosmeticAccessory = (cosmeticAccessory + 1) % 5;
+        }
+        saveConfig();
+    }
+
+    static Text cosmeticText(String category) {
+        int value = switch (category) { case "hat" -> cosmeticHat; case "back" -> cosmeticBack; default -> cosmeticAccessory; };
+        String[] names = switch (category) {
+            case "hat" -> new String[]{"Desativado", "Coroa", "Abóbora", "Capacete de diamante", "Capacete de ouro"};
+            case "back" -> new String[]{"Desativado", "Asas Elytra", "Mochila de cobre", "Mochila de ametista", "Mochila de ouro"};
+            default -> new String[]{"Desativado", "Cristal", "Estrela", "Pérola", "Diamante"};
+        };
+        return Text.literal((category.equals("hat") ? "Chapéu: " : category.equals("back") ? "Costas: " : "Acessório: ") + names[value]);
     }
 
     private static float clampHudCoordinate(float value) {

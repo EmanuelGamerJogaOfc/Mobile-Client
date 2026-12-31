@@ -607,5 +607,5 @@
     <string name="cosmetic_saved">Cosmetic selection saved on this device.</string>
     <string name="cosmetic_selected_status">Selected: %1$s\nSaved for this category: %2$s</string>
     <string name="cosmetic_none_saved">None</string>
-    <string name="cosmetic_catalog_note">The catalog contains 15 local choices per category. Selections are saved on this device only; 3D rendering and applying cosmetics inside Minecraft require a compatible game mod/server and are not implemented yet.</string>
+    <string name="cosmetic_catalog_note">The catalog has 15 local choices per category, saved on this device. Imported cape PNGs are copied to the selected instance and can be rendered by the Mobile Client Cape mod for Minecraft 1.8.9. Other cosmetics are not rendered in-game yet.</string>
 </resources>

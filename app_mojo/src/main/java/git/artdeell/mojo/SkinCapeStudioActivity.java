@@ -138,7 +138,11 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
         note.setTextColor(Color.LTGRAY);
         note.setPadding(0, 8, 0, 0);
         root.addView(note);
-        ScrollView scroll = new ScrollView(this);\n        scroll.setFillViewport(true);\n        scroll.setVerticalScrollBarEnabled(true);\n        scroll.addView(root, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));\n        setContentView(scroll);
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setVerticalScrollBarEnabled(true);
+        scroll.addView(root, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        setContentView(scroll);
         loadSaved("skin.png");
         updateCosmeticStatus();
     }

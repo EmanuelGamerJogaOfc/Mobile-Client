@@ -62,7 +62,7 @@ public class SelectAuthFragment extends Fragment {
             }
             Toast.makeText(requireContext(), getString(R.string.offline_profiles_exported, exported), Toast.LENGTH_LONG).show();
         } catch (Exception e) {
-            Toast.makeText(requireContext(), getString(R.string.offline_profile_export_error, e.getMessage()), Toast.LENGTH_LONG).show();
+            Toast.makeText(requireContext(), getString(R.string.offline_profile_export_error, safeErrorMessage(e)), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -73,8 +73,14 @@ public class SelectAuthFragment extends Fragment {
             int imported = Accounts.importLocalProfiles(input);
             Toast.makeText(requireContext(), getString(R.string.offline_profiles_imported, imported), Toast.LENGTH_LONG).show();
         } catch (Exception e) {
-            Toast.makeText(requireContext(), getString(R.string.offline_profile_import_error, e.getMessage()), Toast.LENGTH_LONG).show();
+            Toast.makeText(requireContext(), getString(R.string.offline_profile_import_error, safeErrorMessage(e)), Toast.LENGTH_LONG).show();
         }
+    }
+
+    private String safeErrorMessage(Exception exception) {
+        String message = exception.getLocalizedMessage();
+        return message == null || message.trim().isEmpty()
+                ? getString(R.string.offline_profile_unknown_error) : message;
     }
 
     private void launchAuthFragment(Class<? extends Fragment> fragmentClass, String fragmentTag) {

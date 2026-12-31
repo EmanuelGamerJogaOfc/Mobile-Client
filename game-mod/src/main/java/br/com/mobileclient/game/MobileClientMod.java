@@ -81,6 +81,10 @@ public final class MobileClientMod implements ClientModInitializer {
                 hudPosition = isValidPosition(position) ? position : "top_left";
                 hudX = clampHudCoordinate(Float.parseFloat(properties.getProperty("hud_x", position.endsWith("right") ? "0.85" : "0.02")));
                 hudY = clampHudCoordinate(Float.parseFloat(properties.getProperty("hud_y", position.startsWith("bottom") ? "0.75" : "0.02")));
+                cosmeticsEnabled = Boolean.parseBoolean(properties.getProperty("cosmetics", "true"));
+                cosmeticHat = clampCosmetic(properties.getProperty("cosmetic_hat", "0"));
+                cosmeticBack = clampCosmetic(properties.getProperty("cosmetic_back", "0"));
+                cosmeticAccessory = clampCosmetic(properties.getProperty("cosmetic_accessory", "0"));
                 try {
                     hudScale = clampHudScale(Float.parseFloat(properties.getProperty("scale", "1.0")));
                 } catch (NumberFormatException ignored) {

@@ -1,20 +1,20 @@
-# Instalação do mod Mobile Client (Fabric)
+# Instalação do mod Mobile Client — versão completa
 
-## Requisitos desta versão
-- Minecraft Java **1.21.1**.
-- Java **21**.
-- Fabric Loader 0.16.x ou versão compatível.
-- Fabric API compatível com Minecraft 1.21.1.
+## Requisitos desta compilação
+- Minecraft Java **1.21.11**.
+- Java 21.
+- Fabric Loader 0.18.1 ou compatível.
+- Fabric API 0.141.7+1.21.11.
 
 ## Instalar
-1. Instale o Fabric Loader para Minecraft 1.21.1.
+1. Instale o Fabric Loader para Minecraft 1.21.11.
 2. Inicie o perfil Fabric uma vez e feche o jogo.
-3. Coloque o arquivo JAR do Mobile Client e a versão compatível do Fabric API na pasta `mods`.
-4. Abra o perfil Fabric pelo launcher.
-5. Entre em um mundo e pressione **Right Shift** para abrir as opções do HUD.
+3. Coloque o JAR do Mobile Client e a Fabric API compatível na pasta `mods`.
+4. Abra o perfil Fabric.
+5. Entre em um mundo e pressione **Right Shift** para abrir as configurações.
 
-## Configurações
-O menu permite ligar/desligar o HUD, FPS, CPS aproximado, coordenadas, teclas e ping. Também permite escolher um dos quatro cantos e a escala. As opções ficam em `config/mobileclient.properties`.
-
-## Importante
-Este mod inicial foi compilado para **1.21.1**. Não instale em 1.8.x ou em outras versões esperando compatibilidade. O HUD é local: outros jogadores não passam a ver seu HUD. CPS é uma estimativa. Faça backup dos mundos antes de testar mods.
+## Observações
+- Este arquivo é direcionado ao Minecraft 1.21.11; não use em 1.8–1.21.10 nem em 26.1+.
+- A versão Lite será distribuída em JARs separados por versão/linha de carregador.
+- Cosméticos são locais nesta etapa. Outros jogadores só os verão com suporte adicional.
+- Faça backup dos mundos antes de testar mods.

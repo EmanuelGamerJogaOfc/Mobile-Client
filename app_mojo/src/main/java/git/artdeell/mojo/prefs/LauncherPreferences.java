@@ -182,6 +182,8 @@ public class LauncherPreferences {
         DisplayMetrics metrics = context.getResources().getDisplayMetrics();
         int minSide = Math.min(metrics.widthPixels, metrics.heightPixels);
         int targetSide = isDevicePowerful ? 1080 : 720;
+        // Lower the default render resolution on devices with less than 3 GB RAM.
+        if (Tools.getTotalDeviceMemory(context) < 3072) return 60;
         if (minSide <= targetSide) return 100; // No need to scale down
 
         float ratio = (100f * targetSide / minSide);

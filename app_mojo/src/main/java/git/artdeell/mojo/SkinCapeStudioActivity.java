@@ -6,9 +6,11 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -23,8 +25,20 @@ import java.io.InputStream;
 public class SkinCapeStudioActivity extends AppCompatActivity {
     private ImageView preview;
     private TextView status;
+    private TextView cosmeticStatus;
     private boolean selectingSkin;
     private ActivityResultLauncher<String[]> imagePicker;
+    private Spinner categoryPicker;
+    private Spinner cosmeticPicker;
+
+    private final String[] categories = {"Capas", "Asas", "Chapéus", "Acessórios", "Partículas"};
+    private final String[][] cosmetics = {
+        {"Capa clássica", "Capa rubi", "Capa safira", "Capa esmeralda", "Capa solar", "Capa lunar", "Capa nebula", "Capa pixel", "Capa real", "Capa fantasma", "Capa magma", "Capa oceano", "Capa floresta", "Capa arco-íris", "Capa comemorativa"},
+        {"Asas angelicais", "Asas sombrias", "Asas de fogo", "Asas de gelo", "Asas mecânicas", "Asas de cristal", "Asas solares", "Asas lunares", "Asas espectrais", "Asas pixel", "Asas de néon", "Asas da natureza", "Asas cósmicas", "Asas douradas", "Asas comemorativas"},
+        {"Coroa real", "Boné urbano", "Capuz", "Chapéu de mago", "Capacete espacial", "Orelhas de gato", "Chifres", "Tiara", "Cartola", "Capacete medieval", "Gorro", "Máscara superior", "Halo", "Chapéu pixel", "Chapéu comemorativo"},
+        {"Óculos", "Cachecol", "Mochila", "Fone gamer", "Máscara", "Colar", "Ombreira", "Broche", "Rádio", "Mini mascote", "Luvas", "Cinto", "Emblema MC", "Acessório cósmico", "Acessório comemorativo"},
+        {"Partículas azuis", "Partículas vermelhas", "Partículas verdes", "Partículas douradas", "Partículas roxas", "Estrelas", "Corações", "Neve", "Chamas", " bolhas", "Folhas", "Faíscas", "Portal", "Arco-íris", "Partículas comemorativas"}
+    };
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -40,6 +54,56 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
         title.setTextColor(Color.WHITE);
         title.setTextSize(24);
         root.addView(title);
+
+        TextView catalogTitle = new TextView(this);
+        catalogTitle.setText(R.string.cosmetic_catalog_title);
+        catalogTitle.setTextColor(Color.WHITE);
+        catalogTitle.setTextSize(20);
+        catalogTitle.setPadding(0, 18, 0, 8);
+        root.addView(catalogTitle);
+
+        categoryPicker = new Spinner(this);
+        categoryPicker.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, categories));
+        root.addView(categoryPicker);
+        cosmeticPicker = new Spinner(this);
+        cosmeticPicker.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, cosmetics[0]));
+        root.addView(cosmeticPicker);
+        categoryPicker.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(android.widget.AdapterView<?> parent, android.view.View view, int position, long id) {
+                cosmeticPicker.setAdapter(new ArrayAdapter<>(SkinCapeStudioActivity.this, android.R.layout.simple_spinner_dropdown_item, cosmetics[position]));
+                String saved = getPreferences(MODE_PRIVATE).getString("cosmetic_" + position, "");
+                if (!saved.isEmpty()) {
+                    for (int i = 0; i < cosmetics[position].length; i++) {
+                        if (cosmetics[position][i].equals(saved)) { cosmeticPicker.setSelection(i); break; }
+                    }
+                }
+                updateCosmeticStatus();
+            }
+            @Override public void onNothingSelected(android.widget.AdapterView<?> parent) {}
+        });
+        cosmeticPicker.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(android.widget.AdapterView<?> parent, android.view.View view, int position, long id) { updateCosmeticStatus(); }
+            @Override public void onNothingSelected(android.widget.AdapterView<?> parent) {}
+        });
+        Button saveCosmetic = new Button(this);
+        saveCosmetic.setText(R.string.cosmetic_save_selection);
+        saveCosmetic.setOnClickListener(v -> {
+            int category = categoryPicker.getSelectedItemPosition();
+            String item = (String) cosmeticPicker.getSelectedItem();
+            getPreferences(MODE_PRIVATE).edit().putString("cosmetic_" + category, item).apply();
+            updateCosmeticStatus();
+            Toast.makeText(this, R.string.cosmetic_saved, Toast.LENGTH_SHORT).show();
+        });
+        root.addView(saveCosmetic);
+        cosmeticStatus = new TextView(this);
+        cosmeticStatus.setTextColor(Color.LTGRAY);
+        cosmeticStatus.setPadding(0, 4, 0, 8);
+        root.addView(cosmeticStatus);
+        TextView limitation = new TextView(this);
+        limitation.setText(R.string.cosmetic_catalog_note);
+        limitation.setTextColor(Color.LTGRAY);
+        root.addView(limitation);
+
         status = new TextView(this);
         status.setTextColor(Color.LTGRAY);
         status.setText(R.string.skin_cape_not_selected);
@@ -47,9 +111,8 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
         preview = new ImageView(this);
         preview.setAdjustViewBounds(true);
         preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
-        imageParams.setMargins(0, 20, 0, 20);
+        LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        imageParams.setMargins(0, 12, 0, 12);
         root.addView(preview, imageParams);
         Button skin = new Button(this);
         skin.setText(R.string.skin_cape_pick_skin);
@@ -70,10 +133,20 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
         TextView note = new TextView(this);
         note.setText(R.string.skin_cape_note);
         note.setTextColor(Color.LTGRAY);
-        note.setPadding(0, 12, 0, 0);
+        note.setPadding(0, 8, 0, 0);
         root.addView(note);
         setContentView(root);
         loadSaved("skin.png");
+        updateCosmeticStatus();
+    }
+
+    private void updateCosmeticStatus() {
+        if (cosmeticStatus == null || categoryPicker == null || cosmeticPicker == null) return;
+        int category = categoryPicker.getSelectedItemPosition();
+        String selected = (String) cosmeticPicker.getSelectedItem();
+        String saved = getPreferences(MODE_PRIVATE).getString("cosmetic_" + category, "");
+        cosmeticStatus.setText(getString(R.string.cosmetic_selected_status, selected == null ? "" : selected,
+                saved.isEmpty() ? getString(R.string.cosmetic_none_saved) : saved));
     }
 
     private void importImage(Uri uri, boolean skin) {
@@ -81,12 +154,10 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
             Bitmap bitmap = BitmapFactory.decodeStream(in);
             if (bitmap == null) throw new IllegalArgumentException();
             boolean valid = skin
-                    ? ((bitmap.getWidth() == 64 && bitmap.getHeight() == 64) ||
-                       (bitmap.getWidth() == 64 && bitmap.getHeight() == 32))
+                    ? ((bitmap.getWidth() == 64 && bitmap.getHeight() == 64) || (bitmap.getWidth() == 64 && bitmap.getHeight() == 32))
                     : (bitmap.getWidth() == 64 && bitmap.getHeight() == 32);
             if (!valid) {
-                Toast.makeText(this, skin ? R.string.skin_cape_invalid_skin : R.string.skin_cape_invalid_cape,
-                        Toast.LENGTH_LONG).show();
+                Toast.makeText(this, skin ? R.string.skin_cape_invalid_skin : R.string.skin_cape_invalid_cape, Toast.LENGTH_LONG).show();
                 bitmap.recycle();
                 return;
             }
@@ -95,7 +166,7 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
             String name = skin ? "skin.png" : "cape.png";
             File target = new File(dir, name);
             try (FileOutputStream out = new FileOutputStream(target)) {
-                bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
+                if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) throw new IllegalStateException();
             }
             preview.setImageBitmap(bitmap);
             status.setText(getString(R.string.skin_cape_saved, name));
@@ -111,9 +182,7 @@ public class SkinCapeStudioActivity extends AppCompatActivity {
             if (bitmap != null) {
                 preview.setImageBitmap(bitmap);
                 status.setText(getString(R.string.skin_cape_saved, name));
-            } else {
-                status.setText(R.string.skin_cape_not_selected);
-            }
+            } else status.setText(R.string.skin_cape_not_selected);
         }
     }
 }

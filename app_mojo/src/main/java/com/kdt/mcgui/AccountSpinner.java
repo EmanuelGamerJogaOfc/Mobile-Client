@@ -145,7 +145,10 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
                 Accounts accounts = Accounts.load();
                 Tools.runOnUiThread(()->refresh(accounts));
             } catch (IOException e) {
-                 throw new RuntimeException(e);
+                Tools.runOnUiThread(() -> {
+                    if (!isAttachedToWindow()) return;
+                    Toast.makeText(getContext(), R.string.account_load_error, Toast.LENGTH_LONG).show();
+                });
             }
         });
     }
@@ -160,8 +163,10 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
         if(accounts.accounts.isEmpty()) {
             setSelection(0);
         } else {
-            setSelection(accounts.selectionIndex + 1);
-            refreshAccount(Objects.requireNonNull((Account) getSelectedItem()));
+            int selectedIndex = Math.max(0, Math.min(accounts.selectionIndex, accounts.accounts.size() - 1));
+            setSelection(selectedIndex + 1);
+            Account selected = mAdapter.getItem(selectedIndex + 1);
+            if (selected != null) refreshAccount(selected);
         }
     }
 
@@ -340,11 +345,14 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
         }
 
         private void showDeleteDialog(Context context, int position) {
+            // Capture the selected account now; adapter positions can change while the dialog is open.
+            Account account = getItem(position);
+            if (account == null) return;
             new AlertDialog.Builder(context)
+                    .setTitle(context.getString(R.string.account_remove_title, account.username))
                     .setMessage(R.string.warning_remove_account)
-                    .setPositiveButton(android.R.string.cancel, null)
-                    .setNeutralButton(R.string.global_delete, (dialog, which) -> {
-                        Account account = getItem(position);
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.global_delete, (dialog, which) -> {
                         Accounts.delete(account);
                         reload();
                     })

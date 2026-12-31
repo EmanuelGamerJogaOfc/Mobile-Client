@@ -64,6 +64,11 @@ public final class MobileClientMod implements ClientModInitializer {
 
         HudRenderCallback.EVENT.register((drawContext, tickCounter) ->
                 renderHud(MinecraftClient.getInstance(), drawContext));
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, renderer, helper, context) -> {
+            if (renderer instanceof PlayerEntityRenderer playerRenderer) {
+                helper.register(new CosmeticFeatureRenderer(playerRenderer));
+            }
+        });
     }
 
     private static void loadConfig() {
